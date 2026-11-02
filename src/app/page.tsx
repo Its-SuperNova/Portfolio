@@ -6,6 +6,7 @@ import Landing from "../components/Landing";
 import Preloader from "../components/Preloader";
 import { AnimatePresence } from "framer-motion";
 import Description from "../components/Description";
+import Expertise from "../components/Expertise";
 import SlidingImages from "../components/Projects";
 import Footer from "../components/Footer";
 import Course from "../components/course";
@@ -55,6 +56,7 @@ export default function Home() {
       <FloatingDock />
       <Landing introReady={introReady} />
       <Description />
+      <Expertise />
       <Course />
       <div className="min-h-screen md:px-[170px] mt-[50px] mb-16 md:mb-[100px] relative z-10">
         <GetToKnow />

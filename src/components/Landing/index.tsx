@@ -6,15 +6,7 @@ import gsap from "gsap";
 import { slideUp } from "./animation";
 import { motion } from "framer-motion";
 import GridDistortion from "../GridDistortion";
-const HERO_FACE_LOGOS = [
-  "/images/ashhh-logos/Ashwin.png",
-  "/images/ashhh-logos/artist.png",
-  "/images/ashhh-logos/cap.png",
-  "/images/ashhh-logos/glass.png",
-  "/images/ashhh-logos/ashwin-music.png",
-] as const;
-
-const LOGO_CYCLE_MS = 3500;
+import BrandHeader from "../BrandHeader";
 const SHUFFLE_GLYPHS = "acenosuvxz*+?";
 const SHUFFLE_STEP_S = 0.06;
 const CLIP_SHOWN = "inset(0% 0% 0% 0%)";
@@ -63,9 +55,6 @@ const Home: React.FC<{ introReady?: boolean }> = ({ introReady = false }) => {
   const productOImg = useRef<HTMLImageElement>(null);
   const pinwheel = useRef<HTMLSpanElement>(null);
   const pinwheelImg = useRef<HTMLImageElement>(null);
-  const heroLogo = useRef<HTMLImageElement>(null);
-  const [logoIndex, setLogoIndex] = useState(0);
-  const isFirstLogoRender = useRef(true);
 
   useLayoutEffect(() => {
     const el = heroNameBackdrop.current;
@@ -266,75 +255,9 @@ const Home: React.FC<{ introReady?: boolean }> = ({ introReady = false }) => {
     };
   }, [introReady]);
 
-  useEffect(() => {
-    HERO_FACE_LOGOS.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!introReady) return;
-
-    const interval = window.setInterval(() => {
-      setLogoIndex((current) => (current + 1) % HERO_FACE_LOGOS.length);
-    }, LOGO_CYCLE_MS);
-
-    return () => window.clearInterval(interval);
-  }, [introReady]);
-
-  useLayoutEffect(() => {
-    const el = heroLogo.current;
-    if (!el || typeof window === "undefined") return;
-
-    if (isFirstLogoRender.current) {
-      isFirstLogoRender.current = false;
-      gsap.set(el, { opacity: 1, scale: 1 });
-      return;
-    }
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reduceMotion) {
-      gsap.set(el, { opacity: 1, scale: 1 });
-      return;
-    }
-
-    const tween = gsap.fromTo(
-      el,
-      { opacity: 0, scale: 0.88 },
-      { opacity: 1, scale: 1, duration: 0.55, ease: "power2.out" }
-    );
-
-    return () => {
-      tween.kill();
-    };
-  }, [logoIndex]);
-
   return (
     <>
-      <motion.div
-        variants={slideUp}
-        initial="initial"
-        animate="enter"
-        className={styles.heroBrand}
-      >
-        <div className={styles.heroLogoWrap}>
-          <img
-            ref={heroLogo}
-            className={styles.heroLogo}
-            src={HERO_FACE_LOGOS[logoIndex]}
-            alt="Ashwin"
-          />
-        </div>
-        <img
-          className={styles.heroName}
-          src="/images/logos/ashwin-name.png"
-          alt=""
-        />
-      </motion.div>
+      <BrandHeader entrance active={introReady} />
       <motion.main
         variants={slideUp}
         initial="initial"

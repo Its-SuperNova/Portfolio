@@ -1,6 +1,8 @@
 import React from "react";
 import FloatingDock from "@/dock/dock";
 import Hero from "./components/hero";
+import Sidebar from "@/components/sidebar";
+import BrandHeader from "@/components/BrandHeader";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -62,6 +64,8 @@ const WorksPage = () => {
         </p>
       </div>
 
+      <BrandHeader />
+      <Sidebar />
       <FloatingDock />
       <Hero />
     </div>

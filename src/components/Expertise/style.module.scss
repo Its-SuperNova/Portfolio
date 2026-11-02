@@ -1,0 +1,86 @@
+.expertise{
+    padding: 140px 180px 0;
+
+    @media (max-width: 1100px) {
+        padding: 120px 80px 0;
+    }
+
+    @media (max-width: 768px) {
+        padding: 40px 20px 0;
+    }
+}
+
+.heading{
+    margin: 0 0 32px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8a8a8a;
+
+    @media (max-width: 768px) {
+        margin-bottom: 20px;
+        font-size: 12px;
+    }
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+.card{
+    color: #111111;
+}
+
+.visual{
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    padding: 24px;
+
+    @media (max-width: 1100px) {
+        padding: 18px;
+    }
+}
+
+// Moved by ScrollTrigger; the illustration inside fills it.
+.parallax{
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
+
+.content{
+    padding-top: 20px;
+
+    h3{
+        margin: 0 0 10px;
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1.15;
+
+        @media (max-width: 1100px) {
+            font-size: 24px;
+        }
+    }
+
+    p{
+        margin: 0;
+        font-size: 17px;
+        font-weight: 300;
+        line-height: 1.5;
+        color: #535353;
+
+        @media (max-width: 1100px) {
+            font-size: 15px;
+        }
+    }
+}

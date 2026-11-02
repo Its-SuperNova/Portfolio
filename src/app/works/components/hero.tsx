@@ -1,6 +1,5 @@
 "use client";
 import React, { useState } from "react";
-import Header from "../../../components/Header";
 import BlurText from "@/components/ui/blurtext";
 import { Inter_Tight } from "next/font/google";
 import { LuListFilter } from "react-icons/lu";
@@ -9,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 import { projects } from "../data/projects";
 import { caseStudies } from "../data/case-studies";
+import { brandingProjects } from "../data/branding";
 
 // Import Inter Tight font with specific weights
 const interTight = Inter_Tight({
@@ -16,24 +16,44 @@ const interTight = Inter_Tight({
   weight: ["400"],
 });
 
-type Category = "Frontend" | "Full Stack" | "Case Study";
+const TABS = [
+  "All",
+  "Design",
+  "Development",
+  "Branding",
+  "Case Study",
+] as const;
+type Tab = (typeof TABS)[number];
+
+const PRIMARY_RED = "#AC0302";
+
+const SHOWN_DEVELOPMENT_PROJECTS = ["apple-clone"];
+const developmentProjects = projects.filter((project) =>
+  SHOWN_DEVELOPMENT_PROJECTS.includes(project.url),
+);
+
+const getItemsForTab = (tab: Tab) => {
+  switch (tab) {
+    case "All":
+      return [...developmentProjects, ...caseStudies, ...brandingProjects];
+    case "Design":
+      return caseStudies;
+    case "Development":
+      return developmentProjects;
+    case "Branding":
+      return brandingProjects;
+    case "Case Study":
+      return caseStudies;
+  }
+};
 
 const Hero = () => {
-  const [activeTab, setActiveTab] = useState<Category>("Frontend");
+  const [activeTab, setActiveTab] = useState<Tab>("All");
 
-  // Filter projects and case studies based on category
-  const getFilteredItems = () => {
-    if (activeTab === "Case Study") {
-      return caseStudies;
-    }
-    return projects.filter((project) => project.category === activeTab);
-  };
-
-  const filteredItems = getFilteredItems();
+  const filteredItems = getItemsForTab(activeTab);
 
   return (
     <div className="min-h-screen">
-      <Header textColor="black" />
       <div className="md:mx-[60px]">
         <div className="flex flex-col justify-center max-w-[1200px] mx-auto md:pt-32 mt-24 md:mt-32">
           {/* First line */}
@@ -61,56 +81,30 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.8 }}
           >
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 1.0 }}
-            >
-              <RoundButton
-                className="w-[130px] text-[14px] md:text-[16px] h-[44px] md:h-[56px] transition-all duration-300 ml-[20px] md:ml-0"
-                style={{
-                  backgroundColor: activeTab === "Frontend" ? "black" : "white",
-                  color: activeTab === "Frontend" ? "white" : "black",
-                }}
-                onClick={() => setActiveTab("Frontend")}
+            {TABS.map((tab, index) => (
+              <motion.div
+                key={tab}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 1.0 + index * 0.1 }}
               >
-                <p className="z-10">Frontend</p>
-              </RoundButton>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 1.1 }}
-            >
-              <RoundButton
-                className="w-[130px] text-[14px] md:text-[16px] h-[44px] md:h-[56px] transition-all duration-300"
-                style={{
-                  backgroundColor:
-                    activeTab === "Full Stack" ? "black" : "white",
-                  color: activeTab === "Full Stack" ? "white" : "black",
-                }}
-                onClick={() => setActiveTab("Full Stack")}
-              >
-                <p className="z-10">Full Stack</p>
-              </RoundButton>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 1.2 }}
-            >
-              <RoundButton
-                className="w-[140px] text-[14px] md:text-[16px] h-[44px] md:h-[56px] transition-all duration-300"
-                style={{
-                  backgroundColor:
-                    activeTab === "Case Study" ? "black" : "white",
-                  color: activeTab === "Case Study" ? "white" : "black",
-                }}
-                onClick={() => setActiveTab("Case Study")}
-              >
-                <p className="z-10">Case Study</p>
-              </RoundButton>
-            </motion.div>
+                <RoundButton
+                  backgroundColor={PRIMARY_RED}
+                  className={`${
+                    tab === "All" ? "w-[90px]" : "w-[140px]"
+                  } text-[14px] md:text-[16px] h-[44px] md:h-[56px] transition-all duration-300 ${
+                    index === 0 ? "ml-[20px] md:ml-0" : ""
+                  }`}
+                  style={{
+                    backgroundColor: activeTab === tab ? "black" : "white",
+                    color: activeTab === tab ? "white" : "black",
+                  }}
+                  onClick={() => setActiveTab(tab)}
+                >
+                  <p className="z-10">{tab}</p>
+                </RoundButton>
+              </motion.div>
+            ))}
             <div className="flex-1" />
             <motion.div
               className="hidden md:block"
@@ -118,7 +112,10 @@ const Hero = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 1.3 }}
             >
-              <RoundButton className="w-[56px] h-[56px]">
+              <RoundButton
+                backgroundColor={PRIMARY_RED}
+                className="w-[56px] h-[56px]"
+              >
                 <LuListFilter className="z-10" />
               </RoundButton>
             </motion.div>
@@ -127,17 +124,32 @@ const Hero = () => {
           {/* Projects Grid */}
           <div className="mt-16 mb-32 md:mx-0 mx-[20px]">
             <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8"
-              >
-                {filteredItems.map((item) => (
-                  <ProjectCard key={item.id} project={item} />
-                ))}
-              </motion.div>
+              {filteredItems.length > 0 ? (
+                <motion.div
+                  key={activeTab}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8"
+                >
+                  {filteredItems.map((item) => (
+                    <ProjectCard
+                      key={`${item.category}-${item.id}`}
+                      project={item}
+                    />
+                  ))}
+                </motion.div>
+              ) : (
+                <motion.p
+                  key={activeTab}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="py-24 text-center text-[18px] text-black/50"
+                >
+                  {activeTab} work is on its way.
+                </motion.p>
+              )}
             </AnimatePresence>
           </div>
         </div>

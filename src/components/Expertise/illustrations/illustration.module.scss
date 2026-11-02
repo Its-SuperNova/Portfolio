@@ -1,0 +1,72 @@
+// Shared base for the expertise illustrations. Override any --ill-* token on the
+// figure or an ancestor to recolour it.
+.root{
+    --ill-ink: #151517;
+    --ill-paper: #ffffff;
+    --ill-mist: #f2f3f5;
+    --ill-mist-deep: #d6d9e0;
+    --ill-muted: #a3a6b4;
+    --ill-mint: #8eebc0;
+    --ill-green: #19c46c;
+    --ill-lavender: #cdbfff;
+    --ill-periwinkle: #8a98ff;
+    --ill-select: #5b6cff;
+    --ill-shadow: var(--ill-ink);
+
+    // Written every frame by usePointerScene.
+    --px: 0;
+    --py: 0;
+    --h: 0;
+    --h1: 0;
+    --h2: 0;
+    --h3: 0;
+
+    position: absolute;
+    inset: 0;
+
+    svg{
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        fill: var(--ill-paper);
+        stroke: var(--ill-ink);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
+// A group that drifts with the pointer by --depth, and spreads by --sx/--sy as --h2 rises.
+// Its shadow moves the other way by --lift so the group reads as rising off the page.
+.layer{
+    --depth: 0;
+    --sx: 0;
+    --sy: 0;
+    --lift: 0;
+
+    transform: translate(
+        calc(var(--px) * var(--depth) * 1px + var(--h2) * var(--sx) * 1px),
+        calc(var(--py) * var(--depth) * 1px + var(--h2) * var(--sy) * 1px)
+    );
+}
+
+.shadow{
+    fill: var(--ill-shadow);
+    stroke: none;
+    transform: translate(
+        calc(var(--px) * -2px + var(--h2) * var(--lift, 0) * 1px),
+        calc(var(--py) * -2px + var(--h2) * var(--lift, 0) * 1px)
+    );
+}
+
+.shadowFill{ fill: var(--ill-shadow); stroke: none; }
+.fInk{ fill: var(--ill-ink); }
+.fPaper{ fill: var(--ill-paper); }
+.fMist{ fill: var(--ill-mist); }
+.fMistDeep{ fill: var(--ill-mist-deep); }
+.fMint{ fill: var(--ill-mint); }
+.fGreen{ fill: var(--ill-green); }
+.fLavender{ fill: var(--ill-lavender); }
+.fPeriwinkle{ fill: var(--ill-periwinkle); }
+.fNone{ fill: none; }
+.muted{ stroke: var(--ill-muted); }

@@ -1,6 +1,6 @@
 .menu{
     height: 100vh;
-    width: 320px;
+    width: 380px;
     max-width: 100vw;
     background-color: rgb(41, 41, 41);
     position: fixed;
@@ -12,6 +12,256 @@
     .body{
         box-sizing: border-box;
         height: 100%;
-        padding: 80px 40px;
+        padding: 80px 20px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    .chat{
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .chatActive{
+        flex: 1;
+    }
+
+    .actions{
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+
+        @media (max-width: 768px) {
+            top: 12px;
+            right: 12px;
+        }
+    }
+
+    .iconButton{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        color: rgba(255, 255, 255, 0.72);
+        cursor: pointer;
+        transition: color 0.3s ease, background-color 0.3s ease;
+
+        svg{
+            width: 18px;
+            height: 18px;
+        }
+
+        &:hover,
+        &:focus-visible{
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            outline: none;
+        }
+
+        @media (max-width: 768px) {
+            width: 32px;
+            height: 32px;
+
+            svg{
+                width: 16px;
+                height: 16px;
+            }
+        }
+    }
+
+    .thread{
+        flex: 1;
+        margin-bottom: 16px;
+
+        > div{
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+        }
+    }
+
+    .messages{
+        box-sizing: border-box;
+        min-height: 100%;
+        padding-right: 6px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 14px;
+    }
+
+    .userMessage,
+    .botMessage{
+        font-size: 14px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+
+        a{
+            color: #ffffff;
+            text-decoration: underline;
+            text-decoration-color: rgba(255, 255, 255, 0.35);
+            text-underline-offset: 2px;
+            transition: text-decoration-color 0.3s ease;
+
+            &:hover{
+                text-decoration-color: #ffffff;
+            }
+        }
+    }
+
+    .userMessage{
+        align-self: flex-end;
+        max-width: 85%;
+        padding: 8px 12px;
+        border-radius: 14px 14px 4px 14px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+    }
+
+    .botMessage{
+        align-self: flex-start;
+        max-width: 100%;
+        color: rgba(255, 255, 255, 0.82);
+    }
+
+    .loader{
+        align-self: flex-start;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 13px;
+    }
+
+    .error{
+        margin: 0 0 10px;
+        color: #ff8a80;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .greeting{
+        margin: 0 0 18px;
+        color: #f2f2f2;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 22px;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+    }
+
+    .suggestions{
+        margin: 0 0 32px;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+
+        button{
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: rgba(255, 255, 255, 0.62);
+            font: inherit;
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: left;
+            cursor: pointer;
+            transition: color 0.3s ease;
+
+            &:hover:not(:disabled),
+            &:focus-visible{
+                color: #ffffff;
+                outline: none;
+            }
+
+            &:disabled{
+                cursor: default;
+                opacity: 0.5;
+            }
+        }
+
+        .arrow{
+            flex-shrink: 0;
+            color: rgba(255, 255, 255, 0.4);
+        }
+    }
+
+    .ask{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 8px 0 14px;
+        height: 46px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: border-color 0.3s ease, background-color 0.3s ease;
+
+        &:focus-within{
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        input{
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            background: none;
+            color: #ffffff;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+
+            &::placeholder{
+                color: rgba(255, 255, 255, 0.4);
+            }
+
+            &:disabled{
+                opacity: 0.6;
+            }
+        }
+
+        button{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: none;
+            color: rgba(255, 255, 255, 0.85);
+            cursor: pointer;
+            transition: color 0.3s ease, background-color 0.3s ease;
+
+            svg{
+                width: 16px;
+                height: 16px;
+            }
+
+            &:hover:not(:disabled){
+                background: #AC0302;
+                color: #ffffff;
+            }
+
+            &:disabled{
+                color: rgba(255, 255, 255, 0.3);
+                cursor: default;
+            }
+        }
     }
 }

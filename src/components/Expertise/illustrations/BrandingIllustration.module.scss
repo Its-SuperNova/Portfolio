@@ -1,0 +1,111 @@
+// Branding & Identity figure. Motion is driven by --px/--py (pointer) and
+// --h1/--h2/--h3 (staggered hover) from usePointerScene, so no transitions here.
+
+// Set on the <svg> so it overrides the shared tokens inherited from the root.
+.theme{
+    --ill-ink: #101827;
+    --ill-paper: #ffffff;
+    --ill-muted: #758aa5;
+    --ill-green: #22c55e;
+    --ill-mint: #8ce9b0;
+    --ill-shadow: #101827;
+    --br-blue: #70bfec;
+    --br-purple: #a78bfa;
+    --br-grey: #758aa5;
+    --br-grid: #d4ecf9;
+}
+
+.fBlue{ fill: var(--br-blue); }
+.fPurple{ fill: var(--br-purple); }
+.fGrey{ fill: var(--br-grey); }
+
+.gridLine{ stroke: var(--br-grid); }
+.guide{ stroke: var(--br-grey); }
+.accentStroke{ stroke: var(--br-purple); }
+.paperLine{ stroke: var(--ill-paper); }
+
+.lens{
+    fill: var(--ill-paper);
+    stroke: var(--ill-ink);
+}
+
+.anchor{
+    fill: var(--ill-paper);
+    stroke: var(--br-purple);
+}
+
+.anchorActive{
+    fill: var(--br-purple);
+    stroke: var(--br-purple);
+}
+
+// Like the shared .layer, but spreads on the trailing --h3 stage so the
+// brand cards separate after the sketch has started to move.
+.lateLayer{
+    --depth: 0;
+    --sx: 0;
+    --sy: 0;
+    --lift: 0;
+
+    transform: translate(
+        calc(var(--px) * var(--depth) * 1px + var(--h3) * var(--sx) * 1px),
+        calc(var(--py) * var(--depth) * 1px + var(--h3) * var(--sy) * 1px)
+    );
+}
+
+// Tilts about the sketchbook's centre, (184, 184) in the viewBox.
+.sketchTilt{
+    transform-box: view-box;
+    transform-origin: 184px 184px;
+    transform: rotate(calc(var(--px) * 2deg - var(--py) * 1deg + var(--h1) * -1.5deg));
+}
+
+.logoCard{
+    transform-box: view-box;
+    transform-origin: 317px 96px;
+    transform: rotate(calc(var(--px) * -3deg + var(--h2) * 5deg));
+}
+
+.typeCard{
+    transform-box: view-box;
+    transform-origin: 320px 195px;
+    transform: rotate(calc(var(--px) * 2deg + var(--h2) * -3deg));
+}
+
+.serifA{ transform: translateX(calc(var(--px) * 1.5px)); }
+.sansA{ transform: translateX(calc(var(--px) * -1.5px)); }
+
+.typeGuide{
+    stroke: var(--ill-green);
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scaleX(calc(1 + var(--h2) * 0.16));
+}
+
+.swatch{
+    transform: translate(
+        calc(var(--px) * var(--k, 1) * 1px),
+        calc(var(--py) * var(--k, 1) * 1px + var(--h2) * var(--lift-y, 0) * 1px)
+    );
+}
+
+.sparkle{
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(calc(1 + var(--h3) * 0.45)) rotate(calc(var(--h3) * 90deg));
+}
+
+.twinkle{
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle{
+    0%, 100%{ transform: scale(1); }
+    50%{ transform: scale(0.78); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .twinkle{ animation: none; }
+}

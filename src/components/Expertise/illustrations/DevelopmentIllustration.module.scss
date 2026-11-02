@@ -1,0 +1,139 @@
+// Development figure. Motion is driven by --px/--py (pointer) and
+// --h1/--h2/--h3 (staggered hover) from usePointerScene, so no transitions here.
+
+// Set on the <svg> so it overrides the shared tokens inherited from the root.
+.theme{
+    --ill-ink: #101827;
+    --ill-paper: #ffffff;
+    --ill-shadow: #101827;
+    --dv-purple: #6558f5;
+    --dv-violet: #8e86ff;
+    --dv-lavender: #b7b1ff;
+    --dv-blue: #70bfec;
+    --dv-green: #22c55e;
+    --dv-mint: #8ce9b0;
+    --dv-grey: #dce0ec;
+}
+
+.fPurple{ fill: var(--dv-purple); }
+.fViolet{ fill: var(--dv-violet); }
+.fLavender{ fill: var(--dv-lavender); }
+.fBlue{ fill: var(--dv-blue); }
+.fGreen{ fill: var(--dv-green); }
+.fGrey{ fill: var(--dv-grey); }
+
+.purpleStroke{ stroke: var(--dv-purple); }
+.lavenderStroke{ stroke: var(--dv-lavender); }
+.blueStroke{ stroke: var(--dv-blue); }
+
+// Key tones: the face, the face while pressed, and the skirt below it.
+.tonePlain{ --key-face: var(--ill-paper); --key-face-down: #efedff; --key-skirt: var(--dv-grey); }
+.toneLavender{ --key-face: var(--dv-lavender); --key-face-down: #a59eff; --key-skirt: var(--dv-violet); }
+.toneBlue{ --key-face: var(--dv-blue); --key-face-down: #5eb1e2; --key-skirt: #4f97c4; }
+.toneGreen{ --key-face: var(--dv-mint); --key-face-down: #74dd9d; --key-skirt: var(--dv-green); }
+.toneEnter{ --key-face: var(--dv-violet); --key-face-down: #786ffb; --key-skirt: var(--dv-purple); }
+
+.keyboard{
+    outline: none;
+}
+
+.focusRing{
+    fill: none;
+    stroke: var(--dv-purple);
+    stroke-dasharray: 4 4;
+    opacity: 0;
+}
+
+.keyboard:focus-visible .focusRing{ opacity: 1; }
+
+// Tilts about the keyboard's centre, (178, 230) in the viewBox.
+.keyboardTilt{
+    transform-box: view-box;
+    transform-origin: 178px 230px;
+    transform: rotate(calc(var(--px) * 1.5deg - var(--py) * 0.5deg + var(--h1) * -1deg));
+}
+
+// Each key sinks into its skirt on its own: part way under the pointer, all the way
+// while pressed. The face and its symbol move together; the skirt stays put, so the
+// key's outline and the gap below it read as the travel.
+.key{
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.keySkirt{ fill: var(--key-skirt); }
+
+.keyFace{
+    fill: var(--key-face);
+    transition: fill 140ms ease-out;
+}
+
+.keyTop{
+    transition: transform 140ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@media (hover: hover){
+    .key:hover .keyTop{ transform: translateY(2.5px); }
+    .key:hover .keyFace{ fill: var(--key-face-down); }
+}
+
+.key[data-pressed] .keyTop{
+    transform: translateY(4.5px);
+    transition-duration: 70ms;
+}
+
+.key[data-pressed] .keyFace{ fill: var(--key-face-down); }
+
+.mouse{
+    transform-box: view-box;
+    transform-origin: 0 0;
+    transform: rotate(calc(var(--px) * 4deg + var(--h2) * -6deg));
+}
+
+.wheel{
+    transform: translateY(calc(var(--h2) * 1.5px));
+}
+
+// The command after the last prompt types itself out on hover, and the cursor follows it.
+.typed{
+    transform-box: fill-box;
+    transform-origin: left center;
+    transform: scaleX(var(--h3));
+}
+
+.cursorTrack{
+    transform: translateX(calc(var(--h3) * 50px));
+}
+
+.cursor{
+    animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink{
+    50%{ opacity: 0; }
+}
+
+.sparkle{
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(calc(1 + var(--h3) * 0.45)) rotate(calc(var(--h3) * 90deg));
+}
+
+.twinkle{
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle{
+    0%, 100%{ transform: scale(1); }
+    50%{ transform: scale(0.78); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .cursor,
+    .twinkle{ animation: none; }
+
+    .keyTop,
+    .keyFace{ transition: none; }
+}

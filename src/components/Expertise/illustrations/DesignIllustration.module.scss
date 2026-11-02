@@ -1,0 +1,79 @@
+// Motion for the Designing figure. Every value is driven by --px/--py (pointer)
+// and --h1/--h2/--h3 (staggered hover) from usePointerScene, so no transitions here.
+
+.selection{ stroke: var(--ill-select); }
+
+.selectionHandle{
+    fill: var(--ill-paper);
+    stroke: var(--ill-select);
+}
+
+.trace{ stroke: var(--ill-green); }
+
+.handleLine{ stroke: var(--ill-muted); }
+
+.cursor{
+    fill: var(--ill-ink);
+    stroke: var(--ill-paper);
+}
+
+.penTool{
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(calc(1 + var(--h1) * 0.12));
+}
+
+.penNib{
+    transform-box: fill-box;
+    transform-origin: 50% 80%;
+    transform: rotate(calc(var(--h1) * -18deg));
+}
+
+.swatch{
+    transform: translateY(calc(var(--h2) * var(--lift-y, 0) * 1px));
+}
+
+// Slides from the green swatch to the lavender one, rising with it.
+.paletteRing{
+    transform: translate(calc(var(--h2) * 42px), calc(var(--h2) * -5px));
+}
+
+// Pivots on the nib, which sits at (288, 146) in the viewBox.
+.stylus{
+    transform-box: view-box;
+    transform-origin: 288px 146px;
+    transform:
+        translate(
+            calc(var(--px) * 9px + var(--h2) * -5px),
+            calc(var(--py) * 10px + var(--h2) * -9px)
+        )
+        rotate(calc(var(--px) * 5deg - var(--py) * 3deg + var(--h2) * 8deg));
+}
+
+.stylusShadow{
+    transform: translate(
+        calc(var(--px) * -3px + var(--h2) * 5px),
+        calc(var(--py) * -3px + var(--h2) * 7px)
+    );
+}
+
+.sparkle{
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(calc(1 + var(--h3) * 0.45)) rotate(calc(var(--h3) * 90deg));
+}
+
+.twinkle{
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle{
+    0%, 100%{ transform: scale(1); }
+    50%{ transform: scale(0.78); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .twinkle{ animation: none; }
+}

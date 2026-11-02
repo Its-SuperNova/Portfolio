@@ -34,6 +34,15 @@ export interface CaseStudy {
   image: string;
 }
 
+export interface BrandingProject {
+  id: number;
+  url: string;
+  title: string;
+  tags: string[];
+  category: "Branding";
+  image: string;
+}
+
 const StyledFreelanceTag = styled.div`
   .freelance-tag {
     border: none;
@@ -76,21 +85,26 @@ const StyledFreelanceTag = styled.div`
 export default function ProjectCard({
   project,
 }: {
-  project: Project | CaseStudy;
+  project: Project | CaseStudy | BrandingProject;
 }) {
   const [imageError, setImageError] = useState(false);
   const router = useRouter();
 
+  const href =
+    "link" in project && project.link
+      ? project.link
+      : project.category === "Case Study"
+        ? `/works/case-studies/${project.url}`
+        : project.category === "Branding"
+          ? `/works/branding/${project.url}`
+          : null;
+
   const handleClick = () => {
-    if ("link" in project && project.link) {
-      if (project.link.startsWith("http")) {
-        window.open(project.link, "_blank");
-      } else {
-        router.push(project.link);
-      }
-    } else if ("url" in project) {
-      // For case studies, navigate to the case study page
-      router.push(`/works/case-studies/${project.url}`);
+    if (!href) return;
+    if (href.startsWith("http")) {
+      window.open(href, "_blank");
+    } else {
+      router.push(href);
     }
   };
 
@@ -99,7 +113,7 @@ export default function ProjectCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="group cursor-pointer"
+      className={`group ${href ? "cursor-pointer" : ""}`}
       onClick={handleClick}
     >
       <div className="overflow-hidden shadow-lg rounded-2xl mb-5 relative aspect-[16/9]">
@@ -146,10 +160,14 @@ export default function ProjectCard({
           ))}
         </div>
         <div className="relative">
-          <h3 className="text-2xl font-medium transition-all duration-300 md:group-hover:translate-x-8">
+          <h3
+            className={`text-2xl font-medium transition-all duration-300 ${href ? "md:group-hover:translate-x-8" : ""}`}
+          >
             {project.title}
           </h3>
-          <IoArrowForwardSharp className="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 opacity-0 -translate-x-2 transition-all duration-300 md:group-hover:opacity-100 md:group-hover:translate-x-0" />
+          {href && (
+            <IoArrowForwardSharp className="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 opacity-0 -translate-x-2 transition-all duration-300 md:group-hover:opacity-100 md:group-hover:translate-x-0" />
+          )}
         </div>
       </div>
     </motion.div>

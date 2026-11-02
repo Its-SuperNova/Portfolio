@@ -184,7 +184,46 @@ Create a `.env.local` file:
 ```env
 NEXT_PUBLIC_SITE_URL=https://ashhhh-portfolio.vercel.app
 NEXT_PUBLIC_GITHUB_USERNAME=Its-SuperNova
+
+# Ashwin LLM (server-only — never prefix these with NEXT_PUBLIC_)
+GEMINI_API_KEY=your-gemini-api-key
+# Optional, defaults to gemini-3.5-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
+# Optional, used when the primary model is overloaded or times out. Defaults to gemini-3.5-flash
+GEMINI_FALLBACK_MODEL=gemini-3.5-flash
 ```
+
+`.env.local` must sit in the project root (next to `package.json`), not in `src/`.
+
+### Ashwin LLM (AI chatbot)
+
+The sidebar chat ("Ashwin LLM") answers questions about Ashwin using Google Gemini via the [`@google/genai`](https://www.npmjs.com/package/@google/genai) SDK and the [Interactions API](https://ai.google.dev/gemini-api/docs/interactions).
+
+**Setup**
+
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey).
+2. Add `GEMINI_API_KEY` to `.env.local` (see above). `.env*` files are git-ignored.
+3. Restart `npm run dev` so Next.js picks up the new variable.
+4. On Vercel, add `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) under **Project → Settings → Environment Variables**.
+
+**How it works**
+
+- `src/app/api/chat/route.ts` — server-side route. The API key is only read here and never sent to the browser.
+- `src/lib/ashwin-llm/knowledge.ts` — the knowledge base (bio, skills, experience, services, availability, contact). Projects and case studies are pulled from `src/app/works/data/`, so new projects are picked up automatically. Edit this file to change what the bot knows.
+- `src/lib/ashwin-llm/prompt.ts` — persona and grounding rules. The bot only states facts from the knowledge base and says so when something (e.g. pricing) isn't covered.
+- `src/lib/ashwin-llm/validation.ts`, `limits.ts`, `rate-limit.ts` — request validation, shared limits and the rate limiter.
+- `src/components/sidebar/nav/` — the existing chat UI plus the `useAshwinChat` hook. The hook lives in the sidebar wrapper, so the conversation survives closing the panel and navigating between pages.
+- `src/components/smoothui/` — [SmoothUI](https://smoothui.dev) `ai-conversation` (scroll that follows new messages, with a "Jump to latest" pill) and `ai-loader` (thinking dots), restyled for the dark panel.
+- Multi-turn: conversations are stateless (`store: false`), so the browser resends the history each turn. Gemini requires its earlier `thought` steps (with signatures) to be sent back unchanged, so the API returns them with each reply and the hook stores them alongside the message. If Gemini rejects them, the route retries once with plain-text history.
+
+To try a different model, set `GEMINI_MODEL` (e.g. `gemini-3.8-flash`). See [Gemini models](https://ai.google.dev/gemini-api/docs/models) for current options.
+
+**Safety and privacy**
+
+- Requests are validated on the server: JSON only, max 1,000 characters per question, max 20 messages of history, alternating user/assistant turns, strictly-typed model steps, 256 KB body limit.
+- Basic abuse protection: same-origin check and per-IP rate limiting (8 requests/minute, 60/hour). The limiter is in-memory, so on serverless each instance counts separately; swap in a shared store such as Upstash Redis if you need strict global limits.
+- Conversations are sent with `store: false`, so Gemini doesn't retain them, and the server never logs message contents (only error metadata).
+- Conversation history lives in the browser's memory only and is cleared on page reload or with **Clear chat**.
 
 ### Styling
 

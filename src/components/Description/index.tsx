@@ -8,7 +8,7 @@ import Magnetic from "../../common/Magnetic";
 
 const Description: React.FC = () => {
   const phrase =
-    "Driven by curiosity and a love for design, I create simple, functional, and visually striking digital experiences. As a student, I’m always learning and exploring new ideas.";
+    "Part designer, part developer, always curious. I love turning random ideas into things people can actually use, mixing creativity with code to build thoughtful digital experiences.";
 
   const description = useRef<HTMLDivElement>(null);
   const isInView = useInView(description);
@@ -36,9 +36,10 @@ const Description: React.FC = () => {
             variants={opacity}
             animate={isInView ? "open" : "closed"}
           >
-            The fusion of my passion for design, development, and seamless user
-            experiences places me at the intersection of creativity and
-            technology in the digital world.
+            From obsessing over pixels to bringing products to life, I enjoy
+            figuring out how to make things work better, look better, and feel
+            a little more delightful. And yes, sometimes that tiny animation
+            really does need another 20 iterations.
           </motion.p>
           <div className={styles.about}>
             <Magnetic>

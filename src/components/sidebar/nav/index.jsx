@@ -1,13 +1,130 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import styles from './style.module.scss';
 import { motion } from 'framer-motion';
 import { menuSlide } from '../anim';
 import Curve from './Curve';
+import MessageText from './MessageText';
+import AIConversation from '@/components/smoothui/ai-conversation';
+import AILoader from '@/components/smoothui/ai-loader';
+import { MAX_USER_MESSAGE_CHARS } from '@/lib/ashwin-llm/limits';
 
-export default function index() {
+const SUGGESTIONS = [
+  "Who is Ashwin beyond the screen?",
+  "What has he been building lately?",
+  "Got an idea we could work on?",
+];
+
+export default function Nav({ chat, onClose }) {
+  const { messages, isLoading, error, send, clear } = chat;
+  const [question, setQuestion] = useState("");
+  const inputRef = useRef(null);
+  const wasLoading = useRef(isLoading);
+  const hasMessages = messages.length > 0;
+
+  // The input is disabled while a reply loads, which drops focus; hand it back afterwards.
+  useEffect(() => {
+    if (wasLoading.current && !isLoading) inputRef.current?.focus();
+    wasLoading.current = isLoading;
+  }, [isLoading]);
+
+  const submit = async (text) => {
+    const content = text.trim();
+    if (!content || isLoading) return;
+    setQuestion("");
+    const answered = await send(content);
+    if (!answered) setQuestion((current) => current || content);
+  };
+
+  const handleClear = () => {
+    clear();
+    setQuestion("");
+    inputRef.current?.focus();
+  };
+
   return (
     <motion.div variants={menuSlide} initial="initial" animate="enter" exit="exit" className={styles.menu}>
-        <div className={styles.body}></div>
+        <div className={styles.actions}>
+          <button type="button" className={styles.iconButton} onClick={handleClear} aria-label="Clear chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <path d="M21 3v6h-6" />
+            </svg>
+          </button>
+          <button type="button" className={styles.iconButton} onClick={onClose} aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div className={styles.body}>
+          <div className={`${styles.chat} ${hasMessages ? styles.chatActive : ""}`}>
+            {hasMessages ? (
+                <AIConversation
+                  className={styles.thread}
+                  contentKey={`${messages.length}-${isLoading}`}
+                  jumpButtonClassName="border-white/10 bg-[#1f1f1f]/90 text-white/80 hover:text-white"
+                >
+                  <div className={styles.messages} role="log" aria-live="polite" aria-label="Conversation with Ashwin LLM">
+                    {messages.map((message, index) => (
+                      <div
+                        key={index}
+                        className={message.role === "user" ? styles.userMessage : styles.botMessage}
+                      >
+                        <MessageText text={message.content} />
+                      </div>
+                    ))}
+                    {isLoading && <AILoader className={styles.loader} label="Thinking" />}
+                  </div>
+                </AIConversation>
+            ) : (
+              <>
+                <h3 className={styles.greeting}>Hey, what&apos;s up?</h3>
+                <ul className={styles.suggestions}>
+                  {SUGGESTIONS.map((suggestion) => (
+                    <li key={suggestion}>
+                      <button type="button" onClick={() => submit(suggestion)} disabled={isLoading}>
+                        <span className={styles.arrow} aria-hidden="true">↳</span>
+                        {suggestion}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {error && <p className={styles.error} role="alert">{error}</p>}
+            <form
+              className={styles.ask}
+              onSubmit={(e) => {
+                e.preventDefault();
+                submit(question);
+              }}
+            >
+              <input
+                ref={inputRef}
+                type="text"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+                  e.preventDefault();
+                  submit(question);
+                }}
+                placeholder="Ask about Ashwin..."
+                aria-label="Ask about Ashwin"
+                maxLength={MAX_USER_MESSAGE_CHARS}
+                disabled={isLoading}
+                autoComplete="off"
+              />
+              <button type="submit" aria-label="Send" disabled={isLoading || !question.trim()}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 19V5" />
+                  <path d="m5 12 7-7 7 7" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
         <Curve />
     </motion.div>
   )
