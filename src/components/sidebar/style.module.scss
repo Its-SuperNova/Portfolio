@@ -30,6 +30,17 @@
         }
     }
 
+    &.headerOnFooter{
+        .button{
+            background-color: #ffffff;
+            color: #AC0302;
+        }
+
+        .label p{
+            color: #ffffff;
+        }
+    }
+
     &.headerActive{
         justify-content: flex-start;
 

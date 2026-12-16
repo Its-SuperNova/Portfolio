@@ -1,11 +1,13 @@
 "use client";
-import { useEffect, useRef, type ComponentType } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { motion, useInView, type Variants } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { IoChevronBack, IoChevronForward } from "react-icons/io5";
 import BrandingIllustration from "./illustrations/BrandingIllustration";
 import DesignIllustration from "./illustrations/DesignIllustration";
 import DevelopmentIllustration from "./illustrations/DevelopmentIllustration";
+import DispatchIllustration from "./illustrations/DispatchIllustration";
 import styles from "./style.module.scss";
 
 type Area = {
@@ -16,6 +18,12 @@ type Area = {
 };
 
 const AREAS: Area[] = [
+  {
+    title: "AI Engineering",
+    text: "LLMs, RAG systems, AI agents, and AI-powered workflows.",
+    color: "#FDE8D8",
+    Illustration: DispatchIllustration,
+  },
   {
     title: "Development",
     text: "Frontend, full-stack applications, APIs, and database development.",
@@ -40,6 +48,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** How far each illustration drifts against the scroll, as a percentage of its card's height. */
 const PARALLAX = 7;
+const DESKTOP_VISIBLE = 3;
+const MOBILE_QUERY = "(max-width: 768px)";
 
 const cardReveal: Variants = {
   initial: { opacity: 0, y: 40 },
@@ -53,6 +63,22 @@ const cardReveal: Variants = {
 export default function Expertise() {
   const section = useRef<HTMLElement>(null);
   const isInView = useInView(section, { once: true, amount: 0.2 });
+  const [page, setPage] = useState(0);
+  const [visible, setVisible] = useState(DESKTOP_VISIBLE);
+
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const sync = () => setVisible(mq.matches ? 1 : DESKTOP_VISIBLE);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const maxPage = Math.max(0, AREAS.length - visible);
+
+  useEffect(() => {
+    setPage((current) => Math.min(current, maxPage));
+  }, [maxPage]);
 
   // Each illustration trails its card while the page scrolls, scrubbed to the scroll position.
   useEffect(() => {
@@ -73,32 +99,64 @@ export default function Expertise() {
     return () => mm.revert();
   }, []);
 
+  useEffect(() => {
+    const id = window.setTimeout(() => ScrollTrigger.refresh(), 600);
+    return () => window.clearTimeout(id);
+  }, [page]);
+
   return (
     <section ref={section} className={styles.expertise}>
-      <h2 className={styles.heading}>Areas of Expertise</h2>
-      <div className={styles.grid}>
-        {AREAS.map((area, index) => (
-          <motion.article
-            key={area.title}
-            className={styles.card}
-            variants={cardReveal}
-            custom={index}
-            initial="initial"
-            animate={isInView ? "open" : "initial"}
+      <div className={styles.header}>
+        <h2 className={styles.heading}>Areas of Expertise</h2>
+        <div className={styles.arrows}>
+          <button
+            type="button"
+            className={styles.arrow}
+            aria-label="Previous expertise"
+            disabled={page <= 0}
+            onClick={() => setPage((current) => Math.max(0, current - 1))}
           >
-            <div className={styles.visual} style={{ backgroundColor: area.color }}>
-              {area.Illustration && (
-                <div className={styles.parallax}>
-                  <area.Illustration />
-                </div>
-              )}
-            </div>
-            <div className={styles.content}>
-              <h3>{area.title}</h3>
-              <p>{area.text}</p>
-            </div>
-          </motion.article>
-        ))}
+            <IoChevronBack aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={styles.arrow}
+            aria-label="Next expertise"
+            disabled={page >= maxPage}
+            onClick={() => setPage((current) => Math.min(maxPage, current + 1))}
+          >
+            <IoChevronForward aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <div className={styles.viewport}>
+        <div
+          className={styles.track}
+          style={{ ["--step" as string]: page }}
+        >
+          {AREAS.map((area, index) => (
+            <motion.article
+              key={area.title}
+              className={styles.card}
+              variants={cardReveal}
+              custom={index}
+              initial="initial"
+              animate={isInView ? "open" : "initial"}
+            >
+              <div className={styles.visual} style={{ backgroundColor: area.color }}>
+                {area.Illustration && (
+                  <div className={styles.parallax}>
+                    <area.Illustration />
+                  </div>
+                )}
+              </div>
+              <div className={styles.content}>
+                <h3>{area.title}</h3>
+                <p>{area.text}</p>
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

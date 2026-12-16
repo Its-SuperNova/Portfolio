@@ -4,13 +4,6 @@ import React, { useEffect, useState } from "react";
 import styles from "./style.module.scss";
 import { motion } from "framer-motion";
 import { opacity, slideUp } from "./anim";
-import { Bricolage_Grotesque } from "next/font/google"; // ✅ Corrected Import
-
-const bricolage = Bricolage_Grotesque({
-  weight: ["400", "600"],
-  subsets: ["latin"],
-});
-
 const words = ["Ashhhh’s Portfolio"];
 
 const Introduction: React.FC = () => {
@@ -72,7 +65,6 @@ const Introduction: React.FC = () => {
             variants={opacity}
             initial="initial"
             animate="enter"
-            className={bricolage.className}
           >
             {words[index]}
           </motion.p>

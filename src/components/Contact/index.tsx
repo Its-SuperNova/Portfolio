@@ -4,7 +4,7 @@ import Rounded from "../../common/RoundedButton";
 import { useRef } from "react";
 import { useScroll, motion, useTransform, MotionValue } from "framer-motion";
 
-const Index: React.FC = () => {
+const Index: React.FC<{ backgroundColor?: string }> = ({ backgroundColor }) => {
   // Correctly type the ref as RefObject<HTMLDivElement>
   const container = useRef<HTMLDivElement>(null);
 
@@ -20,8 +20,8 @@ const Index: React.FC = () => {
   );
 
   return (
-    <motion.div ref={container} className={styles.contact}>
-      <div className={styles.body}>
+    <motion.div ref={container} className={styles.contact} style={{ backgroundColor }}>
+      <div className={styles.body} style={{ backgroundColor }}>
         <div className={styles.subtitle}>That&apos;s all for now.</div>
         <div className={styles.title}>
           <h2>Got a project in mind?</h2>

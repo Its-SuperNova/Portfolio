@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { useScroll, useTransform, motion } from "framer-motion";
 import styles from './style.module.scss';
 import Contact from '../Contact';
-const SlidingImages: React.FC = () => {
+const SlidingImages: React.FC<{ backgroundColor?: string }> = ({ backgroundColor }) => {
   const container = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -12,10 +12,10 @@ const SlidingImages: React.FC = () => {
   });
   const height = useTransform(scrollYProgress, [0, 0.9], [50, 0]);
   return (
-    <div ref={container} className={styles.slidingImages}>
-      <Contact/>
+    <div ref={container} className={styles.slidingImages} style={{ backgroundColor }}>
+      <Contact backgroundColor={backgroundColor} />
       <motion.div style={{ height }} className={styles.circleContainer}>
-        <div className={styles.circle}></div>
+        <div className={styles.circle} style={{ backgroundColor }}></div>
       </motion.div>
     </div>
   );

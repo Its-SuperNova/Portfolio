@@ -7,11 +7,11 @@ export interface Project {
   image: string;
   link: string;
   description: string;
-  technologies: string[];
+  technologies?: string[];
   sourceCode?: string;
   livePreview?: string;
   freelance: boolean;
-  whyIBuiltThis: {
+  whyIBuiltThis?: {
     description: string;
     cards: {
       title: string;
@@ -20,17 +20,20 @@ export interface Project {
       textColor: string;
     }[];
   };
-  whatILearned: {
+  whatILearned?: {
     title: string;
     description: string;
   }[];
-  designPrinciples: {
+  designPrinciples?: {
     title: string;
     description: string;
     icon: string;
     iconColor: string;
   }[];
   videoUrl?: string;
+  bannerVideo?: string;
+  previewVideo?: string;
+  logo?: string;
 }
 
 export const projects: Project[] = [
@@ -550,5 +553,23 @@ export const projects: Project[] = [
       },
     ],
     videoUrl: "/videos/project/gemini.mp4",
+  },
+  {
+    id: 6,
+    url: "duchess-pastry",
+    title: "Duchess Pastry",
+    tags: ["Next.js", "React", "TypeScript", "TailwindCSS"],
+    category: "Frontend",
+    image: "/images/Duchess-pastry.png",
+    link: "/works/duchess-pastry",
+    description:
+      "Duchess Pastry is a website I built as a freelance project for Duchess Pastries, a bakery known for its premium cakes and entremets. The site turns the bakery's menu into a browsable product catalogue, from chilled cheesecakes and signature cakes like Opera, Tiramisu and Tres Leches to seasonal gift hampers, with product photos, prices and ratings so customers can find what they want and place an order. It's built with Next.js, React, TypeScript and Tailwind CSS.",
+    livePreview: "https://www.duchesspastry.com/",
+    freelance: true,
+    bannerVideo:
+      "https://res.cloudinary.com/dat4ejvpa/video/upload/v1793719354/a167c0d15dc9ad9588d2a8a56851729e_720w_fulqjr.mp4",
+    previewVideo:
+      "https://res.cloudinary.com/dat4ejvpa/video/upload/v1793766753/Duchess_-_review_c14nio.mp4",
+    logo: "/images/Duchess-pastry.png",
   },
 ];

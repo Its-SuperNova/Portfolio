@@ -5,10 +5,12 @@ import Nav from './nav';
 import { useAshwinChat } from './nav/useAshwinChat';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
+import { useFooterInView } from '../hooks/useFooterInView';
 export default function Home() {
 
   const [isActive, setIsActive] = useState(false);
   const pathname = usePathname();
+  const footerInView = useFooterInView();
   // Lives here (not in Nav) so the conversation survives closing the panel and navigating.
   const chat = useAshwinChat();
 
@@ -20,7 +22,7 @@ export default function Home() {
     <>
     <div className={styles.main}>
 
-      <div className={`${styles.header} ${isActive ? styles.headerActive : ""}`}>
+      <div className={`${styles.header} ${isActive ? styles.headerActive : ""} ${footerInView && !isActive ? styles.headerOnFooter : ""}`}>
         <motion.div
           layout="position"
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}

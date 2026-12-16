@@ -3,15 +3,9 @@ import React from "react";
 import { caseStudies } from "../../data/case-studies";
 import { notFound } from "next/navigation";
 import { motion } from "framer-motion";
-import { Inter_Tight } from "next/font/google";
 import { IoArrowBack } from "react-icons/io5";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400"],
-});
 
 interface CaseStudyPageProps {
   params: Promise<{
@@ -53,7 +47,7 @@ const CaseStudyPage = ({ params }: CaseStudyPageProps) => {
           {/* Header */}
           <div className="text-center flex flex-col gap-[32px] max-w-[1200px] md:mx-auto mx-[20px]">
             <h1
-              className={`text-4xl md:text-6xl leading-[1.2] font-bold text-black text-left max-w-[800px] ${interTight.className}`}
+              className="text-4xl md:text-6xl leading-[1.2] font-bold text-black text-left max-w-[800px]"
             >
               {caseStudy.title}
             </h1>

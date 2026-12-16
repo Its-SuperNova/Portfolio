@@ -1,45 +1,85 @@
 "use client";
+
+import { useLayoutEffect, useRef } from "react";
+import { useLenis } from "lenis/react";
 import styles from "./style.module.scss";
-import { useRef } from "react";
-import { useScroll, motion, useTransform, MotionValue } from "framer-motion";
-import Image from "next/image";
-const Index: React.FC = () => {
-  const container = useRef<HTMLDivElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ["start end", "end end"],
-  });
+function fitNameToWidth(
+  container: HTMLElement,
+  nameEl: HTMLElement,
+) {
+  const maxWidth = container.clientWidth;
+  if (maxWidth <= 0) return;
 
-  const y: MotionValue<number> = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [-500, 0]
-  );
+  let lo = 8;
+  let hi = 720;
+
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    nameEl.style.fontSize = `${mid}px`;
+    if (nameEl.scrollWidth <= maxWidth) lo = mid;
+    else hi = mid - 1;
+  }
+
+  nameEl.style.fontSize = `${lo}px`;
+}
+
+export default function Footer() {
+  const lenis = useLenis();
+  const brandRef = useRef<HTMLDivElement>(null);
+  const nameRef = useRef<HTMLParagraphElement>(null);
+  const year = new Date().getFullYear();
+
+  useLayoutEffect(() => {
+    const brand = brandRef.current;
+    const name = nameRef.current;
+    if (!brand || !name) return;
+
+    let cancelled = false;
+
+    const fit = () => {
+      if (cancelled) return;
+      fitNameToWidth(brand, name);
+    };
+
+    fit();
+    void document.fonts?.ready.then(fit);
+
+    const ro = new ResizeObserver(fit);
+    ro.observe(brand);
+
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
+  }, []);
+
+  const backToTop = () => {
+    if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
-    <motion.div ref={container} style={{ y }} className={styles.contact}>
-      <div className={styles.body}>
-        <div className={styles.header}>
-          <div className="text-[24px] sm:text-[40px] md:text-[60px] lg:text-[70px] ml-2 md:ml-5">
-            Your friendly chaos creator
-          </div>
-          <div className={styles.arrow}>
-            <Image
-              src="/icons/arrow-curve.svg"
-              alt="Home"
-              width={45}
-              height={45}
-              className="w-6 h-6 md:w-[45px] md:h-[45px]"
-            />
-          </div>
+    <footer id="site-footer" className={styles.footer}>
+      <div className={styles.inner}>
+        <div ref={brandRef} className={styles.brand}>
+          <p ref={nameRef} className={styles.name}>
+            Ashwin
+          </p>
         </div>
-        <div className={styles.name}>
-          <h2>Ashhhhhh </h2>
+
+        <div className={styles.bar}>
+          <p className={styles.copy}>
+            © {year} Ashwin Chandrasekar. Website and UI/UX design.
+          </p>
+          <span className={styles.dot} aria-hidden="true" />
+          <nav className={styles.links}>
+            <button type="button" onClick={backToTop}>
+              Back to top ↑
+            </button>
+          </nav>
         </div>
       </div>
-    </motion.div>
+    </footer>
   );
-};
-
-export default Index;
+}

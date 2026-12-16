@@ -4,6 +4,7 @@ import { FloatingDock } from ".";
 
 import Image from "next/image"; // Import next/image
 import { motion } from "framer-motion";
+import { useFooterInView } from "@/components/hooks/useFooterInView";
 import {
   SolarBox,
   SolarCode,
@@ -19,7 +20,9 @@ const iconMotion = {
   transition: { stiffness: 200 },
 };
 
-const dock = () => {
+function Dock() {
+  const hidden = useFooterInView();
+
   const items = [
     {
       title: "Home",
@@ -63,14 +66,14 @@ const dock = () => {
         <div className="relative w-full h-full">
           <Image
             src="/images/ashh.jpeg"
-            alt="Blog"
+            alt="About"
             fill
             sizes="(max-width: 768px) 40px, 48px"
             className="object-cover rounded-full"
           />
         </div>
       ),
-      href: "/page-is-being-cooked",
+      href: "/about",
     },
     {
       title: "Blog",
@@ -112,10 +115,18 @@ const dock = () => {
   return (
     <div>
       <div className="fixed bottom-4 right-4 md:left-[calc(50%_-_var(--sidebar-offset,0px)/2)] md:-translate-x-1/2 md:right-auto z-50 transition-[left] duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)]">
-        <FloatingDock items={items} />
+        <motion.div
+          initial={false}
+          animate={{ y: hidden ? "160%" : 0 }}
+          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+          style={{ pointerEvents: hidden ? "none" : "auto" }}
+          aria-hidden={hidden}
+        >
+          <FloatingDock items={items} />
+        </motion.div>
       </div>
     </div>
   );
-};
+}
 
-export default dock;
+export default Dock;

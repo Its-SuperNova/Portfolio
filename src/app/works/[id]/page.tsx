@@ -10,6 +10,8 @@ import { FiGithub } from "react-icons/fi";
 import RoundButton from "@/components/buttons/roundButton";
 import SlidingImages from "@/components/Projects";
 import Footer from "@/components/Footer";
+import VideoBanner from "../components/VideoBanner";
+import ReviewVideo from "../components/ReviewVideo";
 // import Footer from "@/components/Contact copy";
 // import SlidingImages from "@/components/Projects";
 export default function ProjectPage() {
@@ -123,20 +125,45 @@ export default function ProjectPage() {
         </div>
 
         <div className="relative aspect-[16/9] mb-8 rounded-[24px] overflow-hidden">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-cover"
-            priority
-          />
+          {project.bannerVideo ? (
+            <VideoBanner
+              src={project.bannerVideo}
+              title={project.title}
+              logo={project.logo}
+              logoSizes="(max-width: 1200px) 60vw, 720px"
+              eager
+            />
+          ) : (
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              className="object-cover"
+              priority
+            />
+          )}
         </div>
 
         <div className="prose max-w-none">
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold mb-4">Overview</h2>
-            <p className="text-gray-700">{project.description}</p>
-          </div>
+          {project.previewVideo ? (
+            <div className="mb-8 grid grid-cols-1 items-start gap-8 md:grid-cols-[1fr_minmax(0,380px)] md:gap-12">
+              <div>
+                <h2 className="text-2xl font-semibold mb-4">Overview</h2>
+                <p className="text-gray-700">{project.description}</p>
+              </div>
+              <div className="not-prose flex justify-center">
+                <ReviewVideo
+                  src={project.previewVideo}
+                  title={`${project.title} review video`}
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="mb-8">
+              <h2 className="text-2xl font-semibold mb-4">Overview</h2>
+              <p className="text-gray-700">{project.description}</p>
+            </div>
+          )}
 
           {project.technologies && (
             <div className="mb-8">
@@ -154,81 +181,90 @@ export default function ProjectPage() {
             </div>
           )}
 
-          <div className="mt-10">
-            <h2 className="text-2xl font-semibold mb-6 text-black/90">
-              Why I Built This
-            </h2>
-            <p className="text-gray-700 text-lg leading-relaxed mb-8">
-              {project.whyIBuiltThis.description}
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {project.whyIBuiltThis.cards.map((card, index) => (
-                <div
-                  key={index}
-                  className="rounded-2xl p-8 transition-all duration-300 hover:scale-[101%]"
-                  style={{ backgroundColor: card.bgColor }}
-                >
-                  <h3
-                    className="font-medium text-xl mb-4"
-                    style={{ color: card.textColor }}
+          {project.whyIBuiltThis && (
+            <div className="mt-10">
+              <h2 className="text-2xl font-semibold mb-6 text-black/90">
+                Why I Built This
+              </h2>
+              <p className="text-gray-700 text-lg leading-relaxed mb-8">
+                {project.whyIBuiltThis.description}
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {project.whyIBuiltThis.cards.map((card, index) => (
+                  <div
+                    key={index}
+                    className="rounded-2xl p-8 transition-all duration-300 hover:scale-[101%]"
+                    style={{ backgroundColor: card.bgColor }}
                   >
-                    {card.title}
-                  </h3>
-                  <p
-                    className="text-lg leading-relaxed"
-                    style={{ color: card.textColor + "cc" }}
-                  >
-                    {card.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-16">
-            <h2 className="text-2xl font-semibold mb-6 text-black/90">
-              What I Learned
-            </h2>
-            <div className="space-y-12">
-              {project.whatILearned.map((item, index) => (
-                <div key={index}>
-                  <h3 className="text-xl font-medium text-[#000000] mb-3">
-                    {index + 1}. {item.title}
-                  </h3>
-                  <p className="text-gray-700 text-lg leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-16">
-            <h2 className="text-2xl font-semibold mb-6 text-black/90">
-              Design Principles
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {project.designPrinciples.map((principle, index) => (
-                <div key={index} className="bg-[#f7f7f7] p-8 rounded-2xl">
-                  <div className="mb-4" style={{ color: principle.iconColor }}>
-                    <Image
-                      src={principle.icon}
-                      alt={`${principle.title} icon`}
-                      width={24}
-                      height={24}
-                      className="h-8 w-8"
-                    />
+                    <h3
+                      className="font-medium text-xl mb-4"
+                      style={{ color: card.textColor }}
+                    >
+                      {card.title}
+                    </h3>
+                    <p
+                      className="text-lg leading-relaxed"
+                      style={{ color: card.textColor + "cc" }}
+                    >
+                      {card.description}
+                    </p>
                   </div>
-                  <h3 className="text-xl font-medium mb-3">
-                    {principle.title}
-                  </h3>
-                  <p className="text-gray-700 text-lg leading-relaxed">
-                    {principle.description}
-                  </p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          )}
+
+          {project.whatILearned && (
+            <div className="mt-16">
+              <h2 className="text-2xl font-semibold mb-6 text-black/90">
+                What I Learned
+              </h2>
+              <div className="space-y-12">
+                {project.whatILearned.map((item, index) => (
+                  <div key={index}>
+                    <h3 className="text-xl font-medium text-[#000000] mb-3">
+                      {index + 1}. {item.title}
+                    </h3>
+                    <p className="text-gray-700 text-lg leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {project.designPrinciples && (
+            <div className="mt-16">
+              <h2 className="text-2xl font-semibold mb-6 text-black/90">
+                Design Principles
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {project.designPrinciples.map((principle, index) => (
+                  <div key={index} className="bg-[#f7f7f7] p-8 rounded-2xl">
+                    <div
+                      className="mb-4"
+                      style={{ color: principle.iconColor }}
+                    >
+                      <Image
+                        src={principle.icon}
+                        alt={`${principle.title} icon`}
+                        width={24}
+                        height={24}
+                        className="h-8 w-8"
+                      />
+                    </div>
+                    <h3 className="text-xl font-medium mb-3">
+                      {principle.title}
+                    </h3>
+                    <p className="text-gray-700 text-lg leading-relaxed">
+                      {principle.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {project.videoUrl && (
             <div className="relative mt-16 aspect-[1920/1080] my-12 rounded-[24px] overflow-hidden">

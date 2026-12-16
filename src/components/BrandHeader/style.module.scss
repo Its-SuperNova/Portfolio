@@ -44,9 +44,14 @@
   .heroName{
     width: 88px;
     height: auto;
+    transition: filter 0.6s ease;
 
     @media (max-width: 768px) {
       width: 68px;
     }
+  }
+
+  &.onFooter .heroName{
+    filter: brightness(0) invert(1);
   }
 }

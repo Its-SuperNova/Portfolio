@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { slideUp } from "../Landing/animation";
+import { useFooterInView } from "../hooks/useFooterInView";
 import styles from "./style.module.scss";
 
 const HERO_FACE_LOGOS = [
@@ -29,6 +30,7 @@ const BrandHeader: React.FC<BrandHeaderProps> = ({
   const heroLogo = useRef<HTMLImageElement>(null);
   const [logoIndex, setLogoIndex] = useState(0);
   const isFirstLogoRender = useRef(true);
+  const footerInView = useFooterInView();
 
   useEffect(() => {
     HERO_FACE_LOGOS.forEach((src) => {
@@ -79,7 +81,7 @@ const BrandHeader: React.FC<BrandHeaderProps> = ({
 
   return (
     <motion.div
-      className={styles.heroBrand}
+      className={`${styles.heroBrand} ${footerInView ? styles.onFooter : ""}`}
       variants={entrance ? slideUp : undefined}
       initial={entrance ? "initial" : false}
       animate={entrance ? "enter" : undefined}

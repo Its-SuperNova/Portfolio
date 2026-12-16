@@ -1,3 +1,8 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Image optimization
@@ -58,12 +63,10 @@ const nextConfig = {
     ];
   },
 
-  // Turbopack configuration
+  // Pin Turbopack to this app. A lockfile in the user home directory
+  // otherwise becomes the inferred workspace root and next/font breaks.
   turbopack: {
-    rules: {
-      // Disable font optimization in Turbopack to avoid font loading issues
-      "*.woff2": ["raw"],
-    },
+    root: projectRoot,
   },
 
   // Experimental features for better performance

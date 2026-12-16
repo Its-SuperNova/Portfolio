@@ -2,15 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import SlideUpWord from "@/components/TextAnimations/SlideUpWord"
-import { DM_Sans } from "next/font/google"; // Correct import name
 import styles from "./styles.module.css";
-
-// Load DM Sans with Latin subset and swap display
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"], // Optional: Load specific font weights
-  display: "swap",
-});
 
 export default function Index() {
   const { ref: descriptionRef, inView: isInView } = useInView({
@@ -64,11 +56,10 @@ export default function Index() {
 
   return (
     <div ref={descriptionRef} className={styles.description}>
-      {/* Apply DM Sans font to title only */}
       <SlideUpWord
         title={title}
         isInView={isInView}
-        className={`${styles.title} ${dmSans.className}`}
+        className={styles.title}
       />
       {/* Subtitle without DM Sans font */}
       <SlideUpWord

@@ -9,7 +9,6 @@ import ProjectCard from "./ProjectCard";
 import { projects } from "../data/projects";
 import { caseStudies } from "../data/case-studies";
 import { brandingProjects } from "../data/branding";
-
 // Import Inter Tight font with specific weights
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -27,7 +26,7 @@ type Tab = (typeof TABS)[number];
 
 const PRIMARY_RED = "#AC0302";
 
-const SHOWN_DEVELOPMENT_PROJECTS = ["apple-clone"];
+const SHOWN_DEVELOPMENT_PROJECTS = ["apple-clone", "duchess-pastry"];
 const developmentProjects = projects.filter((project) =>
   SHOWN_DEVELOPMENT_PROJECTS.includes(project.url),
 );
@@ -90,11 +89,9 @@ const Hero = () => {
               >
                 <RoundButton
                   backgroundColor={PRIMARY_RED}
-                  className={`${
-                    tab === "All" ? "w-[90px]" : "w-[140px]"
-                  } text-[14px] md:text-[16px] h-[44px] md:h-[56px] transition-all duration-300 ${
-                    index === 0 ? "ml-[20px] md:ml-0" : ""
-                  }`}
+                  className={`${tab === "All" ? "w-[90px]" : "w-[140px]"
+                    } text-[14px] md:text-[16px] h-[44px] md:h-[56px] transition-all duration-300 ${index === 0 ? "ml-[20px] md:ml-0" : ""
+                    }`}
                   style={{
                     backgroundColor: activeTab === tab ? "black" : "white",
                     color: activeTab === tab ? "white" : "black",

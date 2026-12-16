@@ -1,0 +1,111 @@
+// Drawn on a 1024-unit canvas, so lengths here are roughly 2.8x the 360-unit sibling figures.
+.theme{
+    --ill-ink: #1a1b32;
+    --ill-paper: #ffffff;
+    --ill-shadow: #1a1b32;
+    --ai-purple: #c4b4ff;
+    --ai-lavender: #ddd3ff;
+    --ai-panel: #f3f0ff;
+    --ai-green: #3ddc84;
+    --ai-blue: #5ba8f5;
+    --ai-sky: #b7e0ff;
+    --ai-orange: #ff8a3c;
+}
+
+.fPurple{ fill: var(--ai-purple); }
+.fLavender{ fill: var(--ai-lavender); }
+.fPanel{ fill: var(--ai-panel); }
+.fGreen{ fill: var(--ai-green); }
+.fBlue{ fill: var(--ai-blue); }
+.fSky{ fill: var(--ai-sky); }
+.fOrange{ fill: var(--ai-orange); }
+
+.dash{
+    fill: none;
+    stroke: var(--ill-ink);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 14 16;
+    animation: dashFlow 1.6s linear infinite;
+}
+
+.dashSlow{ animation-duration: 2s; }
+.dashFast{ animation-duration: 1.3s; }
+
+.node{
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nodePulse 2.4s ease-in-out infinite;
+}
+
+.nodeB{ animation-delay: 0.4s; animation-duration: 2.1s; }
+.nodeC{ animation-delay: 0.8s; animation-duration: 2.7s; }
+
+.chip{
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(calc(1 + var(--h2) * 0.07));
+    filter: brightness(calc(1 + var(--h2) * 0.06));
+}
+
+.robot{
+    transform-box: fill-box;
+    transform-origin: 50% 85%;
+    transform:
+        translate(calc(var(--h1) * 6px), calc(var(--h1) * -16px))
+        rotate(calc(var(--h1) * 5deg - var(--px) * 2deg));
+}
+
+.docs{
+    transform: translate(calc(var(--h2) * -14px), calc(var(--h2) * -12px));
+}
+
+.database{
+    transform: translate(calc(var(--h1) * -12px), calc(var(--h3) * 6px));
+}
+
+.code{
+    transform: translate(calc(var(--h2) * 14px), calc(var(--h2) * -6px));
+}
+
+.media{
+    transform: translate(calc(var(--h3) * 12px), calc(var(--h3) * 10px));
+}
+
+.prompt{
+    transform: translateY(calc(var(--h2) * -12px));
+}
+
+.sparkle{
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(calc(1 + var(--h3) * 0.35)) rotate(calc(var(--h3) * 50deg));
+}
+
+.twinkle{
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes dashFlow{
+    from{ stroke-dashoffset: 0; }
+    to{ stroke-dashoffset: -30; }
+}
+
+@keyframes nodePulse{
+    0%, 100%{ transform: scale(1); }
+    50%{ transform: scale(1.18); }
+}
+
+@keyframes twinkle{
+    0%, 100%{ transform: scale(1); }
+    50%{ transform: scale(0.78); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .dash,
+    .node,
+    .twinkle{ animation: none; }
+}
