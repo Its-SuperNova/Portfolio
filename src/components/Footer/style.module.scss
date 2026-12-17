@@ -19,20 +19,43 @@
 
 .brand {
     width: 100%;
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-    padding: 4px 0 2px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0;
+    overflow: visible;
+}
+
+.rule {
+    display: block;
+    width: 0%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.28);
+    transform-origin: left center;
+    will-change: width;
+}
+
+.nameScale {
+    width: max-content;
+    max-width: 100%;
+    font-size: 80px;
+    overflow: visible;
 }
 
 .name {
     margin: 0;
-    width: max-content;
-    max-width: 100%;
+    display: block;
     font-weight: 600;
-    font-size: 80px;
-    line-height: 0.88;
+    line-height: 0.78;
     letter-spacing: -0.085em;
     white-space: nowrap;
+    color: inherit;
+    overflow: visible !important;
+
+    :global(.split-char),
+    :global(.split-word),
+    :global(.split-line) {
+        overflow: visible !important;
+    }
 }
 
 .bar {
@@ -48,10 +71,17 @@
 .copy,
 .links button {
     margin: 0;
-    font-size: 12px;
     line-height: 1.4;
     letter-spacing: 0.01em;
     color: rgba(255, 255, 255, 0.78);
+}
+
+.copy {
+    font-size: 16px;
+}
+
+.links button {
+    font-size: 16px;
 }
 
 .links button {
@@ -79,7 +109,10 @@
 }
 
 @media (max-width: 768px) {
-    .copy,
+    .copy {
+        font-size: 12px;
+    }
+
     .links button {
         font-size: 10px;
     }
