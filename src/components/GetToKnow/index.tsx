@@ -5,6 +5,8 @@ import FadeTransition from "@/components/TextAnimations/textFade";
 import { motion } from "framer-motion";
 import { gridSlideUp, gridFadeIn } from "@/components/TextAnimations/animation";
 import { useState, useEffect } from "react";
+import Image from "next/image";
+import styles from "./styles.module.css";
 
 export default function GetToKnow() {
   const [isMobile, setIsMobile] = useState(false);
@@ -53,53 +55,58 @@ export default function GetToKnow() {
         >
           {[
             {
-              number: "01",
               title: "Designing",
-              text: "I craft visually striking, immersive interfaces that don’t just look good—they feel alive. Think smooth animations, intuitive layouts, and razor-sharp attention to detail that captivate users and keep them hooked.",
+              icon: "/svg/design-priciple/minimalism.svg",
+              text: "Creating clean, intuitive interfaces with thoughtful layouts, smooth interactions, and attention to detail.",
             },
             {
-              number: "02",
               title: "Developing",
-              text: "I don’t just write code—I engineer powerful, high-speed applications that are as smooth as butter. From next-level frontend magic to rock-solid backend systems, I make sure everything runs blazing fast, bug-free, and future-ready.",
+              icon: "/svg/design-priciple/animation.svg",
+              text: "Building fast, scalable applications with modern technologies, clean code, and reliable architecture.",
             },
             {
-              number: "03",
               title: "The Ultimate Blend",
-              text: "Why choose between design and development when you can have both at peak performance? I merge UI/UX brilliance with technical mastery, ensuring every project is visually iconic, functionally flawless, and insanely engaging.",
+              icon: "/svg/design-priciple/smooth-scroll.svg",
+              text: "Combining design thinking, engineering, and AI to create intelligent, seamless digital experiences.",
             },
           ].map((item, index) => (
             <motion.div
               key={index}
-              className="relative pt-8 md:pt-10"
+              className="relative min-h-[420px] overflow-hidden rounded-[24px] bg-[#F7F7F7] p-6 md:min-h-[500px] md:p-8"
               variants={gridSlideUp}
               initial="initial"
               animate={isGridInView ? "open" : "initial"}
             >
-              {/* Numbering (01, 02, 03) */}
-              <span className="absolute top-[-20px] left-0 text-base md:text-lg text-gray-400 font-light">
-                {item.number}
+              <div className="relative z-10">
+                <div className="relative h-12 w-12 md:h-14 md:w-14">
+                  <Image
+                    src={item.icon}
+                    alt=""
+                    fill
+                    sizes="56px"
+                    className="object-contain"
+                  />
+                </div>
+                <motion.h2
+                  className="text-3xl md:text-[36px] font-normal pt-4 md:pt-5"
+                  variants={gridSlideUp}
+                  initial="initial"
+                  animate={isGridInView ? "open" : "initial"}
+                >
+                  {item.title}
+                </motion.h2>
+                <motion.p
+                  className="text-xl md:text-2xl text-[#535353] pt-3 md:pt-[15px] leading-relaxed"
+                  variants={gridFadeIn}
+                  initial="initial"
+                  animate={isGridInView ? "open" : "initial"}
+                >
+                  {item.text}
+                </motion.p>
+              </div>
+              <span className={styles.watermark} aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
               </span>
-
-              {/* Border Line */}
-              <div className="border-t border-gray-600"></div>
-
-              {/* Title & Description */}
-              <motion.h2
-                className="text-2xl md:text-[30px] font-normal pt-6 md:pt-[33px]"
-                variants={gridSlideUp}
-                initial="initial"
-                animate={isGridInView ? "open" : "initial"}
-              >
-                {item.title}
-              </motion.h2>
-              <motion.p
-                className="text-base md:text-lg text-[#535353] pt-3 md:pt-[15px] leading-relaxed"
-                variants={gridFadeIn}
-                initial="initial"
-                animate={isGridInView ? "open" : "initial"}
-              >
-                {item.text}
-              </motion.p>
             </motion.div>
           ))}
         </div>

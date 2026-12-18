@@ -146,7 +146,7 @@ export const projects: Project[] = [
     title: "LearnLogicify Landing & LMS",
     tags: ["Next.js", "React", "TailwindCSS", "Framer Motion", "GSAP", "Lenis"],
     category: "Frontend",
-    image: "/images/project/Learnlogicify.png",
+    image: "/images/ll-landing.webp",
     link: "/works/learnlogicify-landing-lms",
     description:
       "This project is a full-fledged company website built for LearnLogicify Technologies during my frontend development internship. It includes multiple dynamic pages like Home, About, Team, Courses, Contact, and more — with a strong focus on clean UI, interactivity, and smooth UX. The courses page features 50+ course cards with filtering and dynamic content rendering for each course, making it an end-to-end functional and scalable LMS frontend.",
@@ -571,5 +571,17 @@ export const projects: Project[] = [
     previewVideo:
       "https://res.cloudinary.com/dat4ejvpa/video/upload/v1793766753/Duchess_-_review_c14nio.mp4",
     logo: "/images/Duchess-pastry.png",
+  },
+  {
+    id: 7,
+    url: "sevvel-impex",
+    title: "Sevvel Impex",
+    tags: [],
+    category: "Frontend",
+    image: "/images/Sevvel-Impex.png",
+    link: "/works/sevvel-impex",
+    description:
+      "Website for Sevvel Impex, a textile export company based in Tiruppur, India, covering fabric sourcing through global supply.",
+    freelance: true,
   },
 ];

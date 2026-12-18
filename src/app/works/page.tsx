@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title:
     "Portfolio & Projects - Ashwin Chandrasekar (Ashhhh) Creative Developer",
   description:
-    "Explore Ashwin Chandrasekar's (Ashhhh) impressive portfolio of web development projects, case studies, and creative digital solutions. View Apple Clone, LearnLogicify, Quarto, Cineflex and more.",
+    "Explore Ashwin Chandrasekar's (Ashhhh) impressive portfolio of web development projects, case studies, and creative digital solutions. View Apple Clone, Duchess Pastry, Sevvel Impex, LearnLogicify and more.",
   keywords: [
     "Ashwin Chandrasekar portfolio",
     "Ashhhh projects",
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
     "Frontend development",
     "Apple Clone project",
     "LearnLogicify",
-    "Quarto project",
-    "Cineflex project",
+    "Duchess Pastry",
+    "Sevvel Impex",
     "Case studies",
     "Web design portfolio",
   ],
@@ -45,15 +45,15 @@ const WorksPage = () => {
         </h1>
         <p>
           Explore my impressive collection of web development projects and
-          creative digital solutions. From Apple Clone to LearnLogicify, Quarto,
-          and Cineflex - each project showcases my expertise in modern web
+          creative digital solutions. From Apple Clone to Duchess Pastry, Sevvel
+          Impex, and LearnLogicify — each project showcases my expertise in modern web
           technologies including Next.js, React, Framer Motion, and Tailwind
           CSS.
         </p>
         <p>
           My portfolio demonstrates creative development and design work,
-          featuring responsive web applications, e-commerce solutions, movie
-          booking platforms, and innovative digital experiences. View case
+          featuring responsive web applications, e-commerce solutions, and
+          innovative digital experiences. View case
           studies and project details to understand my approach to web
           development and design.
         </p>

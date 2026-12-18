@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
-import { IoArrowForwardSharp } from "react-icons/io5";
+import { IoArrowForwardSharp, IoArrowUp } from "react-icons/io5";
 import { useRouter } from "next/navigation";
 import VideoBanner from "../VideoBanner";
 
@@ -46,8 +46,10 @@ export interface BrandingProject {
 
 export default function ProjectCard({
   project,
+  index,
 }: {
   project: Project | CaseStudy | BrandingProject;
+  index?: number;
 }) {
   const [imageError, setImageError] = useState(false);
   const router = useRouter();
@@ -59,7 +61,7 @@ export default function ProjectCard({
         ? `/works/case-studies/${project.url}`
         : project.category === "Branding"
           ? `/works/branding/${project.url}`
-          : null;
+          : `/works/${project.url}`;
 
   const handleClick = () => {
     if (!href) return;
@@ -78,13 +80,13 @@ export default function ProjectCard({
       className={`group ${href ? "cursor-pointer" : ""}`}
       onClick={handleClick}
     >
-      <div className="overflow-hidden shadow-lg rounded-2xl mb-5 relative aspect-[16/9]">
+      <div className="overflow-hidden rounded-2xl mb-5 relative aspect-[1700/1275] shadow-none">
         {"bannerVideo" in project && project.bannerVideo ? (
           <VideoBanner
             src={project.bannerVideo}
             title={project.title}
             logo={project.logo}
-            logoSizes="(max-width: 768px) 60vw, 30vw"
+            logoSizes="(max-width: 768px) 100vw, 50vw"
             videoClassName="transition-transform duration-700 md:group-hover:scale-105"
           />
         ) : !imageError ? (
@@ -92,7 +94,8 @@ export default function ProjectCard({
             src={project.image || "/placeholder.svg"}
             alt={project.title}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            quality={90}
+            sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover transition-transform duration-700 md:group-hover:scale-105"
             onError={() => setImageError(true)}
             priority
@@ -103,20 +106,14 @@ export default function ProjectCard({
             <span className="text-gray-400">Image not available</span>
           </div>
         )}
+        <span className="pointer-events-none absolute top-4 left-4 z-10 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-medium tracking-wide text-black md:top-5 md:left-5 md:px-4 md:py-2 md:text-sm">
+          {String(index ?? project.id).padStart(2, "0")}
+        </span>
+        <span className="pointer-events-none absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#AC0302] text-white md:top-5 md:right-5 md:h-12 md:w-12">
+          <IoArrowUp className="h-4 w-4 rotate-45 transition-transform duration-300 md:h-5 md:w-5 md:group-hover:rotate-[135deg]" />
+        </span>
       </div>
       <div className="px-1">
-        {project.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-3">
-            {project.tags.map((tag, index) => (
-              <span
-                key={index}
-                className="inline-block px-3 py-1 text-xs font-medium bg-gray-100 text-gray-800 rounded-full"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
         <div className="relative">
           <h3
             className={`text-2xl font-medium transition-all duration-300 ${href ? "md:group-hover:translate-x-8" : ""}`}

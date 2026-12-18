@@ -27,7 +27,7 @@ const Index: React.FC<{ backgroundColor?: string }> = ({ backgroundColor }) => {
           <h2>Got a project in mind?</h2>
           <h2>Let&apos;s Talk</h2>
           <motion.div style={{ x }} className={styles.buttonContainer}>
-            <Rounded backgroundColor="#334BD3" className={styles.button}>
+            <Rounded backgroundColor="#AC0302" className={styles.button}>
               <p>Get in touch</p>
             </Rounded>
           </motion.div>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import type { IconType } from "react-icons";
 import {
   SiCloudinary,
-  SiCss3,
+  SiCss,
   SiDatefns,
   SiDotenv,
   SiFramer,
@@ -102,7 +102,7 @@ const ICONS: Record<
   TypeScript: { Icon: fromSimple(SiTypescript), color: "#3178C6" },
   JavaScript: { Icon: fromSimple(SiJavascript), color: "#F7DF1E" },
   HTML5: { Icon: fromSimple(SiHtml5), color: "#E34F26" },
-  CSS3: { Icon: fromSimple(SiCss3), color: "#1572B6" },
+  CSS3: { Icon: fromSimple(SiCss), color: "#1572B6" },
   SQL: { Icon: fromLucide(Database), color: "#336791" },
   "Next.js": { Icon: fromSimple(SiNextdotjs), color: "#000000" },
   React: { Icon: fromSimple(SiReact), color: "#61DAFB" },

@@ -5,8 +5,11 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "lenis/react";
+import Link from "next/link";
 import SplitText from "@/components/SplitText";
 import styles from "./style.module.scss";
+
+const EMAIL = "its.ashwin.23@gmail.com";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -132,6 +135,103 @@ export default function Footer() {
   return (
     <footer id="site-footer" className={styles.footer}>
       <div className={styles.inner}>
+        <div className={styles.panel}>
+          <div className={styles.panelMain}>
+            <p className={styles.panelLead}>Have a project or opportunity in mind?</p>
+            <div className={styles.emailRow}>
+              <a className={styles.email} href={`mailto:${EMAIL}`}>
+                {EMAIL}
+              </a>
+              <a
+                className={styles.emailBtn}
+                href={`mailto:${EMAIL}`}
+                aria-label="Email Ashwin"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+            <div className={styles.status}>
+              <span className={styles.available}>
+                <span className={styles.statusDot} />
+                Open to full-time opportunities
+              </span>
+              <span className={styles.statusLine} aria-hidden="true" />
+              <span className={styles.worldwide}>
+                Available for freelance projects worldwide.
+              </span>
+            </div>
+          </div>
+
+          <div className={styles.panelNav}>
+            <div className={styles.col}>
+              <p className={styles.colTitle}>Site</p>
+              <Link href="/works">Works</Link>
+              <Link href="/skills">Skills</Link>
+              <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
+            </div>
+            <div className={styles.col}>
+              <p className={styles.colTitle}>Services</p>
+              <Link href="/skills">Web design</Link>
+              <Link href="/skills">Development</Link>
+              <Link href="/works">E-commerce</Link>
+              <Link href="/skills">UI/UX</Link>
+            </div>
+            <div className={styles.col}>
+              <p className={styles.colTitle}>Follow</p>
+              <a
+                href="https://linkedin.com/in/ashwin-chandrasekar"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://www.behance.net/ashhhh"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Behance
+              </a>
+              <a
+                href="https://dribbble.com/ashhhh"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Dribbble
+              </a>
+              <a
+                href="https://www.figma.com/@ashhhh"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Figma
+              </a>
+              <a
+                href="https://instagram.com/ashhhh"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://github.com/Its-SuperNova"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
         <div ref={brandRef} className={styles.brand}>
           <div ref={scaleRef} className={styles.nameScale}>
             <SplitText

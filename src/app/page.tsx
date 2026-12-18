@@ -58,7 +58,7 @@ export default function Home() {
       <Description />
       <Expertise />
       <Course />
-      <div className="min-h-screen md:px-[170px] mt-[50px] mb-16 md:mb-[100px] relative z-10">
+      <div className="min-h-screen px-5 md:px-12 mt-[50px] mb-16 md:mb-[100px] relative z-10">
         <GetToKnow />
       </div>
       <SlidingImages />

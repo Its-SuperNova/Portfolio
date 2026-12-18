@@ -26,7 +26,12 @@ type Tab = (typeof TABS)[number];
 
 const PRIMARY_RED = "#AC0302";
 
-const SHOWN_DEVELOPMENT_PROJECTS = ["apple-clone", "duchess-pastry"];
+const SHOWN_DEVELOPMENT_PROJECTS = [
+  "apple-clone",
+  "duchess-pastry",
+  "sevvel-impex",
+  "learnlogicify-landing-lms",
+];
 const developmentProjects = projects.filter((project) =>
   SHOWN_DEVELOPMENT_PROJECTS.includes(project.url),
 );
@@ -129,10 +134,11 @@ const Hero = () => {
                   exit={{ opacity: 0, y: -20 }}
                   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8"
                 >
-                  {filteredItems.map((item) => (
+                  {filteredItems.map((item, i) => (
                     <ProjectCard
                       key={`${item.category}-${item.id}`}
                       project={item}
+                      index={i + 1}
                     />
                   ))}
                 </motion.div>

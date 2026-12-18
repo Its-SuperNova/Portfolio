@@ -10,10 +10,10 @@
   .body {
     padding-top: 100px;
     width: 100%;
-    max-width: 1800px;
+    max-width: none;
     background-color: #ffffff;
     .subtitle {
-      margin-left: 205px;
+      margin-left: 48px;
       font-size: 20px;
       font-family: "inter-variable", sans-serif;
     }
@@ -21,8 +21,8 @@
     .title {
       border-bottom: 1px solid rgb(134, 134, 134);
       padding-bottom: 100px;
-      margin-left: 200px;
-      margin-right: 200px;
+      margin-left: 48px;
+      margin-right: 48px;
       position: relative;
       span {
         display: flex;
@@ -90,8 +90,8 @@
       display: flex;
       gap: 20px;
       margin-top: 100px;
-      margin-left: 200px;
-      margin-right: 200px;
+      margin-left: 48px;
+      margin-right: 48px;
     }
     @media (max-width: 768px) {
       .nav {
