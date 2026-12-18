@@ -2,6 +2,9 @@ export interface CaseStudy {
   id: number;
   url: string;
   title: string;
+  subtitle: string;
+  label: string;
+  year: string;
   tags: string[];
   category: "Case Study";
   image: string;
@@ -12,7 +15,10 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 1,
     url: "carlic-case-study",
-    title: "Carlic - A Taxi & Food Delivery Mobile App",
+    title: "Carlic",
+    subtitle: "Taxi and food delivery mobile app for booking and orders.",
+    label: "Concept UX Case Study",
+    year: "2025",
     tags: ["UX Research", "UI Design", "User Journey", "Prototyping", "Figma"],
     category: "Case Study",
     image: "/images/project/carlic.png",

@@ -2,6 +2,9 @@ export interface Project {
   id: number;
   url: string;
   title: string;
+  subtitle: string;
+  label: string;
+  year: string;
   tags: string[];
   category: "Frontend" | "Full Stack";
   image: string;
@@ -41,6 +44,9 @@ export const projects: Project[] = [
     id: 1,
     url: "apple-clone",
     title: "Apple Clone",
+    subtitle: "Pixel-perfect recreation of Apple’s website.",
+    label: "Product Clone",
+    year: "2023",
     tags: ["Next.js", "React", "Framer Motion", "TailwindCSS"],
     category: "Frontend",
     image: "/images/project/apple.png",
@@ -143,7 +149,10 @@ export const projects: Project[] = [
   {
     id: 2,
     url: "learnlogicify-landing-lms",
-    title: "LearnLogicify Landing & LMS",
+    title: "LearnLogicify Landing",
+    subtitle: "Company website for courses, teams, and the brand story.",
+    label: "Ed-tech Landing",
+    year: "2025",
     tags: ["Next.js", "React", "TailwindCSS", "Framer Motion", "GSAP", "Lenis"],
     category: "Frontend",
     image: "/images/ll-landing.webp",
@@ -248,6 +257,9 @@ export const projects: Project[] = [
     id: 3,
     url: "quarto",
     title: "Quarto",
+    subtitle: "Minimal e-commerce storefront for clothing collections.",
+    label: "Fashion E-commerce",
+    year: "2023",
     tags: ["Next.js", "React", "TailwindCSS", "E-commerce UI"],
     category: "Frontend",
     image: "/images/project/quarto.png",
@@ -351,6 +363,9 @@ export const projects: Project[] = [
     id: 4,
     url: "cineflex",
     title: "Cineflex",
+    subtitle: "Cinema booking experience with a cinematic dark UI.",
+    label: "Entertainment Product",
+    year: "2024",
     tags: ["Next.js", "React", "TailwindCSS", "Dark Theme", "Movie Booking"],
     category: "Frontend",
     image: "/images/project/cineflex.png",
@@ -454,6 +469,9 @@ export const projects: Project[] = [
     id: 5,
     url: "gemini-clone",
     title: "Gemini Clone",
+    subtitle: "Conversational AI chat interface inspired by Google Gemini.",
+    label: "AI Product",
+    year: "2024",
     tags: ["React", "Vite", "TailwindCSS", "Google Gemini API", "AI Chat"],
     category: "Frontend",
     image: "/images/project/gemini.png",
@@ -558,6 +576,9 @@ export const projects: Project[] = [
     id: 6,
     url: "duchess-pastry",
     title: "Duchess Pastry",
+    subtitle: "Bakery storefront with a browsable cake catalogue and orders.",
+    label: "Food E-commerce",
+    year: "2023",
     tags: ["Next.js", "React", "TypeScript", "TailwindCSS"],
     category: "Frontend",
     image: "/images/Duchess-pastry.png",
@@ -576,6 +597,9 @@ export const projects: Project[] = [
     id: 7,
     url: "sevvel-impex",
     title: "Sevvel Impex",
+    subtitle: "Textile export website covering sourcing to global supply.",
+    label: "Business Landing",
+    year: "2025",
     tags: [],
     category: "Frontend",
     image: "/images/Sevvel-Impex.png",

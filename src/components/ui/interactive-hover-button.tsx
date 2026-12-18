@@ -27,18 +27,22 @@ const InteractiveHoverButton = React.forwardRef<
     ref,
   ) => {
     const classes = cn(
-      "group relative inline-flex w-32 cursor-pointer items-center justify-center overflow-hidden rounded-full border bg-background p-2 text-center font-semibold",
+      "group relative inline-flex h-14 cursor-pointer items-center overflow-hidden rounded-full border-0 bg-[#F7F7F7] pl-8 pr-7 text-center font-semibold",
       className,
     );
     const content = (
       <>
-        <span className="inline-block translate-x-1 transition-all duration-300 group-hover:translate-x-12 group-hover:opacity-0">
+        <span className="relative z-10 flex items-center gap-1.5 transition-all duration-300 group-hover:translate-x-8 group-hover:opacity-0">
+          <span
+            aria-hidden
+            className="size-2 shrink-0 rounded-full opacity-0"
+          />
           {text}
         </span>
         <div
           aria-hidden
           className={cn(
-            "pointer-events-none absolute top-0 z-10 flex h-full w-full translate-x-12 items-center justify-center gap-2 opacity-0 transition-all duration-300 group-hover:-translate-x-1 group-hover:opacity-100",
+            "pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 translate-x-12 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100",
             hoverLabelClassName,
           )}
         >
@@ -47,7 +51,7 @@ const InteractiveHoverButton = React.forwardRef<
         </div>
         <div
           className={cn(
-            "pointer-events-none absolute left-[20%] top-[40%] h-2 w-2 scale-[1] rounded-lg transition-all duration-300 group-hover:left-[0%] group-hover:top-[0%] group-hover:h-full group-hover:w-full group-hover:scale-[1.8]",
+            "pointer-events-none absolute left-8 top-1/2 size-2 shrink-0 -translate-y-1/2 rounded-full transition-all duration-300 group-hover:left-0 group-hover:top-0 group-hover:h-full group-hover:w-full group-hover:translate-y-0 group-hover:scale-[1.8]",
             accentClassName,
           )}
         />

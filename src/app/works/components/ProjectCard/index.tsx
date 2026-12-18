@@ -11,6 +11,9 @@ export interface Project {
   id: number;
   url: string;
   title: string;
+  subtitle?: string;
+  label?: string;
+  year?: string;
   tags: string[];
   category: "Frontend" | "Full Stack";
   image: string;
@@ -30,6 +33,9 @@ export interface CaseStudy {
   id: number;
   url: string;
   title: string;
+  subtitle?: string;
+  label?: string;
+  year?: string;
   tags: string[];
   category: "Case Study";
   image: string;
@@ -39,6 +45,9 @@ export interface BrandingProject {
   id: number;
   url: string;
   title: string;
+  subtitle?: string;
+  label?: string;
+  year?: string;
   tags: string[];
   category: "Branding";
   image: string;
@@ -114,16 +123,39 @@ export default function ProjectCard({
         </span>
       </div>
       <div className="px-1">
-        <div className="relative">
-          <h3
-            className={`text-2xl font-medium transition-all duration-300 ${href ? "md:group-hover:translate-x-8" : ""}`}
-          >
-            {project.title}
-          </h3>
-          {href && (
-            <IoArrowForwardSharp className="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 opacity-0 -translate-x-2 transition-all duration-300 md:group-hover:opacity-100 md:group-hover:translate-x-0" />
-          )}
+        <div className="flex items-start justify-between gap-4">
+          <div className="relative min-w-0">
+            <h3
+              className={`text-2xl font-medium tracking-tight transition-all duration-300 md:text-[32px] ${href ? "md:group-hover:translate-x-8" : ""}`}
+            >
+              {project.title}
+            </h3>
+            {href && (
+              <IoArrowForwardSharp className="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 opacity-0 -translate-x-2 transition-all duration-300 md:group-hover:opacity-100 md:group-hover:translate-x-0" />
+            )}
+          </div>
+          {"label" in project && project.label ? (
+            <div className="shrink-0 pt-1 text-right">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-black md:text-sm">
+                {project.label}
+              </p>
+              {"year" in project && project.year ? (
+                <p className="mt-1 text-sm text-[#8A8A8A]">{project.year}</p>
+              ) : null}
+            </div>
+          ) : null}
         </div>
+        {"subtitle" in project && project.subtitle ? (
+          <>
+            <span
+              aria-hidden
+              className="mb-2 block h-px w-10 bg-[#C8C8C8]"
+            />
+            <p className="max-w-[34ch] text-base leading-relaxed text-[#6B6B6B] md:max-w-[38ch] md:text-lg">
+              {project.subtitle}
+            </p>
+          </>
+        ) : null}
       </div>
     </motion.div>
   );

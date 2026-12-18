@@ -15,8 +15,8 @@ const CoursePage: React.FC = () => {
           <InteractiveHoverButton
             text="View All Works"
             href="/works"
-            className="w-48 border-neutral-400 text-neutral-600"
-            accentClassName="bg-neutral-500"
+            className="h-14 bg-[#F7F7F7] text-neutral-600"
+            accentClassName="bg-black"
             hoverLabelClassName="text-white"
           />
         </div>
