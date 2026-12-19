@@ -58,7 +58,9 @@ const FloatingDockMobile = ({
                 >
                   <div
                     className={
-                      item.title === "Asshhh" ? "h-full w-full" : "h-4 w-4"
+                      item.title === "Asshhh"
+                        ? "h-full w-full"
+                        : "flex h-6 w-6 items-center justify-center text-white [&_svg]:max-w-none [&_svg]:shrink-0"
                     }
                   >
                     {item.icon}
@@ -73,7 +75,7 @@ const FloatingDockMobile = ({
         onClick={() => setOpen(!open)}
         className="h-10 w-10 rounded-full bg-neutral-800 flex items-center justify-center"
       >
-        <IconLayoutNavbarCollapse className="h-5 w-5 text-neutral-400" />
+        <IconLayoutNavbarCollapse className="h-5 w-5 max-w-none shrink-0 text-white" />
       </button>
     </div>
   );

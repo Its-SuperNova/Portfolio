@@ -30,7 +30,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
       icon: (
         <motion.div
           {...iconMotion}
-          className="flex items-center justify-center"
+          className="flex h-full w-full items-center justify-center"
         >
           <SolarHome className="h-6 w-6" />
         </motion.div>
@@ -42,7 +42,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
       icon: (
         <motion.div
           {...iconMotion}
-          className="flex items-center justify-center"
+          className="flex h-full w-full items-center justify-center"
         >
           <SolarCode className="h-6 w-6" />
         </motion.div>
@@ -54,7 +54,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
       icon: (
         <motion.div
           {...iconMotion}
-          className="flex items-center justify-center"
+          className="flex h-full w-full items-center justify-center"
         >
           <SolarBox className="h-6 w-6" />
         </motion.div>
@@ -81,7 +81,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
       icon: (
         <motion.div
           {...iconMotion}
-          className="flex items-center justify-center"
+          className="flex h-full w-full items-center justify-center"
         >
           <SolarDocument className="h-6 w-6" />
         </motion.div>
@@ -93,7 +93,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
       icon: (
         <motion.div
           {...iconMotion}
-          className="flex items-center justify-center"
+          className="flex h-full w-full items-center justify-center"
         >
           <SolarFigma className="h-6 w-6" />
         </motion.div>
@@ -105,7 +105,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
       icon: (
         <motion.div
           {...iconMotion}
-          className="flex items-center justify-center"
+          className="flex h-full w-full items-center justify-center"
         >
           <SolarLetter className="h-6 w-6" />
         </motion.div>
