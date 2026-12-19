@@ -4,6 +4,7 @@ import { ReactLenis, useLenis } from "lenis/react";
 import { ReactNode, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FooterInViewProvider } from "./useFooterInView";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,7 +54,7 @@ function SmoothScroll({ children }: SmoothScrollProps) {
   return (
     <ReactLenis root>
       <LenisScrollTriggerBridge />
-      {children}
+      <FooterInViewProvider>{children}</FooterInViewProvider>
     </ReactLenis>
   );
 }

@@ -7,6 +7,7 @@ import { slideUp } from "./animation";
 import { motion } from "framer-motion";
 import GridDistortion from "../GridDistortion";
 import BrandHeader from "../BrandHeader";
+import ArrowFillButton from "../ui/arrow-fill-button";
 const SHUFFLE_GLYPHS = "acenosuvxz*+?";
 const SHUFFLE_STEP_S = 0.06;
 const CLIP_SHOWN = "inset(0% 0% 0% 0%)";
@@ -316,6 +317,20 @@ const Home: React.FC<{ introReady?: boolean }> = ({ introReady = false }) => {
                 alt=""
               />
             </p>
+            <div className={styles.heroWorkBtn}>
+              <ArrowFillButton
+                btnText="view my work"
+                href="/works"
+                bgColor="#AC0302"
+                textColor="#ffffff"
+                fillBgColor="#ffffff"
+                fillTextColor="#AC0302"
+                hoverFillBgColor="#ffffff"
+                hoverFillTextColor="#AC0302"
+                arrowColor="#AC0302"
+                hoverArrowColor="#AC0302"
+              />
+            </div>
           </div>
         </div>
         <div className={styles.heroLocation}>
@@ -328,7 +343,7 @@ const Home: React.FC<{ introReady?: boolean }> = ({ introReady = false }) => {
         </div>
         <div className={styles.heroMountain}>
           <GridDistortion
-            imageSrc="/images/hero/bg-mountain.png"
+            imageSrc="/images/hero/bg-mountain.webp"
             grid={47}
             radius={0.05}
             strength={0.06}
@@ -343,7 +358,7 @@ const Home: React.FC<{ introReady?: boolean }> = ({ introReady = false }) => {
         </div>
         <div className={styles.heroCliff}>
           <GridDistortion
-            imageSrc="/images/hero/Golden%20Cliffside%20Reflection.png"
+            imageSrc="/images/hero/Golden%20Cliffside%20Reflection.webp"
             grid={47}
             radius={0.05}
             strength={0.06}

@@ -9,6 +9,8 @@
     position: relative;
     display: flex;
     height: 100vh;
+    height: 100dvh;
+    min-height: 100svh;
     overflow: hidden;
     background-color: #fdfad8;
 
@@ -20,10 +22,22 @@
       align-items: center;
       justify-content: flex-start;
       padding-left: clamp(12px, 3vw, 40px);
+      padding-right: clamp(12px, 3vw, 40px);
       padding-bottom: 22vh;
       pointer-events: none;
       user-select: none;
       overflow: hidden;
+
+      @media (max-width: 768px) {
+        align-items: flex-end;
+        padding-top: 88px;
+        padding-bottom: calc(38vh + 72px);
+      }
+
+      @media (max-width: 480px) {
+        padding-top: 76px;
+        padding-bottom: calc(38vh + 68px);
+      }
     }
 
     .heroNameGroup{
@@ -43,6 +57,18 @@
       line-height: 0.95;
       letter-spacing: -0.035em;
       text-align: left;
+
+      @media (max-width: 1024px) {
+        font-size: clamp(40px, 7.2vw, 72px);
+      }
+
+      @media (max-width: 768px) {
+        font-size: clamp(30px, 8.6vw, 42px);
+      }
+
+      @media (max-width: 380px) {
+        font-size: clamp(26px, 8.2vw, 32px);
+      }
 
       > span{
         display: block;
@@ -109,6 +135,12 @@
       font-size: clamp(14px, 1.25vw, 19px);
       line-height: 1.45;
       letter-spacing: 0.01em;
+      max-width: 36em;
+
+      @media (max-width: 768px) {
+        font-size: 14px;
+        max-width: 22em;
+      }
 
       .heroTaglineHeart{
         display: inline-block;
@@ -124,6 +156,13 @@
       }
     }
 
+    .heroWorkBtn{
+      margin-top: clamp(16px, 1.8vw, 28px);
+      pointer-events: auto;
+      align-self: flex-start;
+      z-index: 2;
+    }
+
     .heroMountain{
       position: absolute;
       left: 0;
@@ -133,6 +172,12 @@
       pointer-events: none;
       user-select: none;
       z-index: 1;
+
+      @media (max-width: 768px) {
+        aspect-ratio: auto;
+        height: 38vh;
+        min-height: 220px;
+      }
     }
 
     .heroLocation{
@@ -163,7 +208,11 @@
       }
 
       @media (max-width: 768px) {
-        bottom: calc(78vw * 1199 / 1312 * 0.93);
+        left: 16px;
+        right: auto;
+        bottom: calc(38vh + 10px);
+        text-align: left;
+        font-size: 10px;
       }
     }
 
@@ -178,8 +227,12 @@
       pointer-events: none;
       user-select: none;
 
+      @media (max-width: 1024px) {
+        width: min(48vw, 520px);
+      }
+
       @media (max-width: 768px) {
-        width: 78vw;
+        width: min(62vw, 280px);
       }
     }
     

@@ -16,7 +16,7 @@
     padding: 48px;
 
     @media (max-width: 768px) {
-        padding: 16px;
+        padding: 16px 16px max(24px, env(safe-area-inset-bottom));
     }
 }
 
@@ -287,6 +287,11 @@
 }
 
 @media (max-width: 768px) {
+    .email {
+        font-size: clamp(1.25rem, 6.4vw, 1.85rem);
+        word-break: break-word;
+    }
+
     .copy {
         font-size: 12px;
     }

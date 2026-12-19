@@ -78,12 +78,34 @@
       }
     }
     @media (max-width: 768px) {
+      padding-bottom: 48px;
+
       .subtitle {
         margin-left: 20px;
+        font-size: 16px;
       }
       .title {
         margin-left: 20px;
         margin-right: 20px;
+        padding-bottom: 28px;
+
+        h2 {
+          font-size: clamp(28px, 8vw, 40px);
+          line-height: 1.15;
+        }
+
+        .buttonContainer {
+          position: relative;
+          left: auto;
+          top: auto;
+          margin-top: 24px;
+        }
+
+        .button {
+          width: 112px;
+          height: 112px;
+          position: relative;
+        }
       }
     }
     .nav {
@@ -95,6 +117,7 @@
     }
     @media (max-width: 768px) {
       .nav {
+        margin-top: 40px;
         margin-left: 20px;
         margin-right: 20px;
       }

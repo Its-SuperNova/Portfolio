@@ -86,6 +86,14 @@ const config: Config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      transitionDuration: {
+        450: "450ms",
+        800: "800ms",
+      },
+      transitionTimingFunction: {
+        "out-expo": "cubic-bezier(0.76, 0, 0.24, 1)",
+        fill: "cubic-bezier(0.785, 0.135, 0.15, 0.86)",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],

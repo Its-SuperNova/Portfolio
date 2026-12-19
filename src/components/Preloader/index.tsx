@@ -3,17 +3,11 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
-import { DM_Sans, Kaushan_Script, Pixelify_Sans } from "next/font/google";
+import { dmSans, kaushanScript as kaushan, pixelifySans as pixelify } from "@/fonts";
 import StrokeText from "@/components/ui/StrokeText";
-import NumberTicker from "@/components/ui/number-ticker-01";
 import styles from "./style.module.scss";
 import { motion } from "framer-motion";
 import { slideUp } from "./anim";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["700"],
-});
 
 const SHUFFLE_GLYPHS = "acenosuvxz*+?";
 const SHUFFLE_STEP_S = 0.06;
@@ -29,16 +23,6 @@ const PROGRESS_DURATION_S =
   PEACE_DELAY_S +
   PEACE_SLIDE_S +
   PROGRESS_TAIL_S;
-
-const pixelify = Pixelify_Sans({
-  subsets: ["latin"],
-  weight: "700",
-});
-
-const kaushan = Kaushan_Script({
-  subsets: ["latin"],
-  weight: "400",
-});
 
 const words = ["Ashh’s"];
 
@@ -71,7 +55,7 @@ function fitNameToWidth(
   label.style.fontSize = `${lo}px`;
 }
 
-function PortfolioLockup() {
+function PortfolioLockup({ compact = false }: { compact?: boolean }) {
   const slotRef = useRef<HTMLSpanElement>(null);
   const peaceRef = useRef<HTMLImageElement>(null);
 
@@ -108,7 +92,7 @@ function PortfolioLockup() {
         trigger="mount"
         fillMode="wipe"
         wipeFrom="left"
-        fontSize={36}
+        fontSize={compact ? 26 : 36}
         fontWeight={800}
         letterSpacing={-1}
         marching={false}
@@ -138,7 +122,8 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
   const labelRef = useRef<HTMLParagraphElement>(null);
   const sizerRef = useRef<HTMLParagraphElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
-  const [loadPercent, setLoadPercent] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const countRef = useRef<HTMLSpanElement>(null);
   const [dimension, setDimension] = useState<{ width: number; height: number }>(
     {
       width: 0,
@@ -248,8 +233,10 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
       const displayed = { t: 0 };
       const applyProgress = () => {
         const pct = Math.min(displayed.t, 1) * 100;
+        const rounded = Math.round(pct);
         if (fill) fill.style.width = `${pct}%`;
-        setLoadPercent(Math.round(pct));
+        if (countRef.current) countRef.current.textContent = String(rounded);
+        progressBarRef.current?.setAttribute("aria-valuenow", String(rounded));
       };
       applyProgress();
       const progressTween = gsap.to(displayed, {
@@ -357,7 +344,7 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
             <img
               data-slot="star"
               className={styles.star}
-              src="/images/preloader/star.png"
+              src="/images/preloader/star.webp"
               alt=""
             />
           )}
@@ -420,13 +407,26 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
       {dimension.width > 0 && (
         <>
           <div className={styles.progressCluster}>
-            <NumberTicker
-              value={loadPercent}
-              end={100}
-              decimals={0}
+            <span
+              ref={(node) => {
+                countRef.current = node;
+                if (node && node.textContent === "") node.textContent = "0";
+              }}
               className={styles.progressCount}
             />
-            <div className={styles.progress} role="progressbar" aria-label="Loading" aria-valuenow={loadPercent} aria-valuemin={0} aria-valuemax={100}>
+            <div
+              ref={(node) => {
+                progressBarRef.current = node;
+                if (node && !node.hasAttribute("aria-valuenow")) {
+                  node.setAttribute("aria-valuenow", "0");
+                }
+              }}
+              className={styles.progress}
+              role="progressbar"
+              aria-label="Loading"
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
               <span ref={progressRef} className={styles.progressFill} />
             </div>
           </div>
@@ -436,7 +436,9 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
           <p ref={sizerRef} className={styles.sizer} aria-hidden="true">
             {renderName(true)}
           </p>
-          {showPortfolio && <PortfolioLockup />}
+          {showPortfolio && (
+            <PortfolioLockup compact={dimension.width < 768} />
+          )}
           <svg className={styles.curve}>
             <motion.path variants={curve} initial="initial" exit="exit" />
           </svg>

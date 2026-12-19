@@ -5,6 +5,7 @@
     padding: 100px 48px;
     gap: 30px;
     overflow: hidden;
+    overflow-x: clip;
     padding-bottom: 0;
 }
 @media (max-width: 1080px) {

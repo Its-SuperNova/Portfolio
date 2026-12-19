@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useMemo } from "react";
 import { FloatingDock } from ".";
 
 import Image from "next/image"; // Import next/image
@@ -20,10 +20,11 @@ const iconMotion = {
   transition: { stiffness: 200 },
 };
 
-function Dock() {
+function Dock({ introReady = true }: { introReady?: boolean }) {
   const hidden = useFooterInView();
+  const offscreen = hidden || !introReady;
 
-  const items = [
+  const items = useMemo(() => [
     {
       title: "Home",
       icon: (
@@ -111,16 +112,20 @@ function Dock() {
       ),
       href: "/contact",
     },
-  ];
+  ], []);
   return (
     <div>
-      <div className="fixed bottom-4 right-4 md:left-[calc(50%_-_var(--sidebar-offset,0px)/2)] md:-translate-x-1/2 md:right-auto z-50 transition-[left] duration-[800ms] ease-[cubic-bezier(0.76,0,0.24,1)]">
+      <div className="fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-[max(16px,env(safe-area-inset-right))] md:left-[calc(50%_-_var(--sidebar-offset,0px)/2)] md:-translate-x-1/2 md:right-auto z-50 transition-[left] duration-800 ease-out-expo">
         <motion.div
           initial={false}
-          animate={{ y: hidden ? "160%" : 0 }}
-          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-          style={{ pointerEvents: hidden ? "none" : "auto" }}
-          aria-hidden={hidden}
+          animate={{ y: offscreen ? "160%" : 0 }}
+          transition={{
+            duration: introReady && !hidden ? 1.1 : 0.7,
+            ease: [0.22, 1, 0.36, 1],
+            delay: introReady && !hidden ? 0.4 : 0,
+          }}
+          style={{ pointerEvents: offscreen ? "none" : "auto" }}
+          aria-hidden={offscreen}
         >
           <FloatingDock items={items} />
         </motion.div>

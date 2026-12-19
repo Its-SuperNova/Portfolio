@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Caveat } from "next/font/google";
+import { caveat } from "@/fonts";
 import SectionedPage, {
   Chips,
   Paragraph,
@@ -11,8 +11,6 @@ import SectionedPage, {
 import { knowledge } from "@/lib/ashwin-llm/knowledge";
 import JourneyTimeline from "./JourneyTimeline";
 import { journey } from "../data/journey";
-
-const caveat = Caveat({ subsets: ["latin"], weight: ["500"] });
 
 const PRIMARY_RED = "#AC0302";
 

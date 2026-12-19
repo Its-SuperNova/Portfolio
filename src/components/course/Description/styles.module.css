@@ -29,6 +29,7 @@
     font-size: 14px;
     line-height: 19px;
     width: 300px;
+    max-width: 100%;
     font-weight: 400;
 }
 .title div {
@@ -152,20 +153,33 @@
     }
 }
 
+@media (max-width: 768px) {
+    .title {
+        font-size: clamp(36px, 10vw, 48px);
+        line-height: 1.1;
+    }
+
+    .subTitle {
+        width: 100%;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+}
+
 @media (max-width: 480px) {
     .description {
         flex-direction: column;
         align-items: flex-start;
     }
     .title {
-        font-size: 50px;
-        line-height: 58px;
+        font-size: clamp(32px, 10vw, 40px);
+        line-height: 1.12;
         font-weight: 500;
         text-align: left;
     }
     .subTitle {
-        font-size: 14px;
-        line-height: 19px;
+        font-size: 13px;
+        line-height: 1.45;
         width: 100%;
         font-weight: 400;
     }

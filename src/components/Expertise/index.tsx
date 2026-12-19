@@ -65,6 +65,7 @@ export default function Expertise() {
   const isInView = useInView(section, { once: true, amount: 0.2 });
   const [page, setPage] = useState(0);
   const [visible, setVisible] = useState(DESKTOP_VISIBLE);
+  const parallaxTriggers = useRef<ScrollTrigger[]>([]);
 
   useEffect(() => {
     const mq = window.matchMedia(MOBILE_QUERY);
@@ -84,8 +85,9 @@ export default function Expertise() {
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const created: ScrollTrigger[] = [];
       section.current?.querySelectorAll<HTMLElement>(`.${styles.parallax}`).forEach((layer) => {
-        gsap.fromTo(
+        const tween = gsap.fromTo(
           layer,
           { yPercent: -PARALLAX },
           {
@@ -94,13 +96,21 @@ export default function Expertise() {
             scrollTrigger: { trigger: layer.parentElement, start: "top bottom", end: "bottom top", scrub: true },
           },
         );
+        if (tween.scrollTrigger) created.push(tween.scrollTrigger);
       });
+      parallaxTriggers.current = created;
+      return () => {
+        created.forEach((trigger) => trigger.kill());
+        parallaxTriggers.current = [];
+      };
     });
     return () => mm.revert();
   }, []);
 
   useEffect(() => {
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 600);
+    const id = window.setTimeout(() => {
+      parallaxTriggers.current.forEach((trigger) => trigger.refresh());
+    }, 600);
     return () => window.clearTimeout(id);
   }, [page]);
 

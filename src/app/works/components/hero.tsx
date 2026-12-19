@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import BlurText from "@/components/ui/blurtext";
-import { Inter_Tight } from "next/font/google";
+import { interTight } from "@/fonts";
 import { LuListFilter } from "react-icons/lu";
 import RoundButton from "@/components/buttons/roundButton";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,12 +9,6 @@ import ProjectCard from "./ProjectCard";
 import { projects } from "../data/projects";
 import { caseStudies } from "../data/case-studies";
 import { brandingProjects } from "../data/branding";
-// Import Inter Tight font with specific weights
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400"],
-});
-
 const TABS = [
   "All",
   "Design",
@@ -139,6 +133,7 @@ const Hero = () => {
                       key={`${item.category}-${item.id}`}
                       project={item}
                       index={i + 1}
+                      priority={i < 2}
                     />
                   ))}
                 </motion.div>

@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
-import { Inter_Tight } from "next/font/google";
+import { interTight } from "@/fonts";
 import {
   motion,
   useInView,
@@ -11,8 +11,6 @@ import {
   useSpring,
 } from "motion/react";
 import type { JourneyEntry, JourneyYear } from "../data/journey";
-
-const interTight = Inter_Tight({ subsets: ["latin"], weight: ["400"] });
 
 const PRIMARY_RED = "#AC0302";
 const EASE = [0.22, 1, 0.36, 1] as const;

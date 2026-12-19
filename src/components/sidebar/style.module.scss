@@ -11,7 +11,7 @@
     pointer-events: none;
 
     @media (max-width: 768px) {
-        padding: 12px;
+        padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px 12px;
     }
 
     .trigger{

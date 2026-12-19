@@ -2,10 +2,18 @@
 
 import { useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
 const FOOTER_ID = "site-footer";
 const BOTTOM_INSET_PX = 90;
+
+const FooterInViewContext = createContext(false);
 
 function isFooterInView(footer: HTMLElement) {
   const { top, bottom } = footer.getBoundingClientRect();
@@ -13,7 +21,7 @@ function isFooterInView(footer: HTMLElement) {
   return top < vh - BOTTOM_INSET_PX && bottom > 0;
 }
 
-export function useFooterInView() {
+export function FooterInViewProvider({ children }: { children: ReactNode }) {
   const [inView, setInView] = useState(false);
   const pathname = usePathname();
   const lenis = useLenis();
@@ -83,5 +91,13 @@ export function useFooterInView() {
     };
   }, [pathname, lenis]);
 
-  return inView;
+  return (
+    <FooterInViewContext.Provider value={inView}>
+      {children}
+    </FooterInViewContext.Provider>
+  );
+}
+
+export function useFooterInView() {
+  return useContext(FooterInViewContext);
 }

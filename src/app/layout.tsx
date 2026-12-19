@@ -1,15 +1,16 @@
 import "./globals.css";
-import { DM_Sans } from "next/font/google";
+import { dmSans } from "@/fonts";
 import { ReactNode } from "react";
 import SmoothScroll from "../components/hooks/smoothscroll";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata = {
   title: {

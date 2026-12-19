@@ -208,8 +208,14 @@ const GridDistortion = ({
     };
     let raf = 0;
     let last = 0;
-    let visible = true;
+    let intersecting = true;
+    let pageVisible = !document.hidden;
     let alive = true;
+    let sourceImage: HTMLImageElement | null = null;
+    let textureWidth = 0;
+    let textureHeight = 0;
+
+    const isActive = () => intersecting && pageVisible;
 
     const layout = () => {
       const cols = settingsRef.current.grid;
@@ -360,7 +366,7 @@ const GridDistortion = ({
 
     const frame = (now: number) => {
       raf = 0;
-      if (!alive || !visible) return;
+      if (!alive || !isActive()) return;
       const s = settingsRef.current;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
@@ -380,8 +386,15 @@ const GridDistortion = ({
     };
 
     const wake = () => {
-      if (raf || !alive || !visible) return;
+      if (raf || !alive || !isActive()) return;
       raf = requestAnimationFrame(frame);
+    };
+
+    const pause = () => {
+      if (!raf) return;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
     };
 
     const startReveal = () => {
@@ -392,6 +405,53 @@ const GridDistortion = ({
       wake();
     };
 
+    const textureTarget = () => {
+      if (!sourceImage) return null;
+      const srcW = sourceImage.naturalWidth;
+      const srcH = sourceImage.naturalHeight;
+      const imageAspect = srcW / Math.max(1, srcH);
+      const canvasAspect = canvas.width / Math.max(1, canvas.height);
+      const needW = canvasAspect > imageAspect ? canvas.width : canvas.height * imageAspect;
+      const needH = canvasAspect > imageAspect ? canvas.width / imageAspect : canvas.height;
+      const scale = Math.min(1, Math.max(needW / srcW, needH / srcH));
+      return {
+        width: Math.min(srcW, Math.max(1, Math.ceil(srcW * scale))),
+        height: Math.min(srcH, Math.max(1, Math.ceil(srcH * scale)))
+      };
+    };
+
+    const uploadTexture = (force = false) => {
+      if (!sourceImage) return;
+      const target = textureTarget();
+      if (!target) return;
+      if (!force && target.width === textureWidth && target.height === textureHeight) return;
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, imageTexture);
+      if (target.width === sourceImage.naturalWidth && target.height === sourceImage.naturalHeight) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceImage);
+      } else {
+        const copy = document.createElement('canvas');
+        copy.width = target.width;
+        copy.height = target.height;
+        const ctx = copy.getContext('2d');
+        if (!ctx) {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceImage);
+          textureWidth = sourceImage.naturalWidth;
+          textureHeight = sourceImage.naturalHeight;
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          return;
+        }
+        ctx.drawImage(sourceImage, 0, 0, target.width, target.height);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, copy);
+      }
+      textureWidth = target.width;
+      textureHeight = target.height;
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    };
+
     const load = (src?: string) => {
       const request = ++state.request;
       if (!src) return;
@@ -400,12 +460,9 @@ const GridDistortion = ({
       image.decoding = 'async';
       image.onload = () => {
         if (!alive || request !== state.request) return;
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, imageTexture);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        sourceImage = image;
         state.imageAspect = image.naturalWidth / Math.max(1, image.naturalHeight);
+        uploadTexture(true);
         layout();
         state.imageReady = true;
         if (settingsRef.current.intro) startReveal();
@@ -413,10 +470,11 @@ const GridDistortion = ({
       image.src = src;
     };
 
-    const onPointerMove = (event: PointerEvent) => {
+    const onPointerMove = (event: Event) => {
+      const pointerEvent = event as PointerEvent;
       const rect = root.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
+      const x = pointerEvent.clientX - rect.left;
+      const y = pointerEvent.clientY - rect.top;
       const inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
       if (inside && !pointer.inside) {
         pointer.px = x;
@@ -428,16 +486,35 @@ const GridDistortion = ({
       if (inside) wake();
     };
 
-    const onPointerDown = (event: PointerEvent) => {
+    const onPointerDown = (event: Event) => {
       if (!settingsRef.current.clickRipple || reduce) return;
+      const pointerEvent = event as PointerEvent;
       const rect = root.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
+      const x = pointerEvent.clientX - rect.left;
+      const y = pointerEvent.clientY - rect.top;
       if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
       state.ripples.push({ x, y, start: state.time });
       if (state.ripples.length > 4) state.ripples.shift();
       wake();
     };
+
+    const onPointerLeave = () => {
+      pointer.inside = false;
+    };
+
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible) {
+        last = 0;
+        wake();
+      } else {
+        pause();
+      }
+    };
+
+    // Page-level root: hero canvases ignore pointer events, and the fixed dock
+    // sits outside the landing main while still overlapping those canvases.
+    const eventRoot = document.body;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -445,6 +522,7 @@ const GridDistortion = ({
       state.height = Math.max(1, root.clientHeight);
       canvas.width = Math.round(state.width * dpr);
       canvas.height = Math.round(state.height * dpr);
+      uploadTexture();
       layout();
       if (!raf) {
         compose(settingsRef.current);
@@ -458,15 +536,19 @@ const GridDistortion = ({
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(root);
     const visibility = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
-      if (visible) {
+      intersecting = entries.some(entry => entry.isIntersecting);
+      if (intersecting) {
         last = 0;
         wake();
+      } else {
+        pause();
       }
     });
     visibility.observe(root);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    eventRoot.addEventListener('pointermove', onPointerMove, { passive: true });
+    eventRoot.addEventListener('pointerdown', onPointerDown, { passive: true });
+    eventRoot.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
     resize();
 
     return () => {
@@ -475,8 +557,10 @@ const GridDistortion = ({
       controlRef.current = null;
       resizeObserver.disconnect();
       visibility.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
+      eventRoot.removeEventListener('pointermove', onPointerMove);
+      eventRoot.removeEventListener('pointerdown', onPointerDown);
+      eventRoot.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       gl.deleteTexture(imageTexture);
       gl.deleteTexture(fieldTexture);
       gl.deleteBuffer(buffer);
@@ -496,7 +580,17 @@ const GridDistortion = ({
 
   useEffect(() => {
     controlRef.current?.wake();
-  });
+  }, [
+    settings.grid,
+    settings.radius,
+    settings.strength,
+    settings.relaxation,
+    settings.mode,
+    settings.softness,
+    settings.chroma,
+    settings.idle,
+    settings.clickRipple
+  ]);
 
   return (
     <div ref={rootRef} className={`${ROOT}${className ? ` ${className}` : ''}`} style={style}>

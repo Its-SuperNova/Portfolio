@@ -3,15 +3,10 @@ import React from "react";
 import { brandingProjects } from "../../data/branding";
 import { notFound } from "next/navigation";
 import { motion } from "framer-motion";
-import { Inter_Tight } from "next/font/google";
+import { interTight } from "@/fonts";
 import { IoArrowBack } from "react-icons/io5";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  weight: ["400"],
-});
 
 interface BrandingPageProps {
   params: Promise<{

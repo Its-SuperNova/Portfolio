@@ -12,14 +12,15 @@ export default function GetToKnow() {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
     const checkScreenSize = () => {
-      setIsMobile(window.innerWidth < 768);
+      setIsMobile(media.matches);
     };
 
     checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
+    media.addEventListener("change", checkScreenSize);
 
-    return () => window.removeEventListener("resize", checkScreenSize);
+    return () => media.removeEventListener("change", checkScreenSize);
   }, []);
 
   const { ref: descriptionRef, inView: isInView } = useInView({
@@ -72,7 +73,7 @@ export default function GetToKnow() {
           ].map((item, index) => (
             <motion.div
               key={index}
-              className="relative min-h-[420px] overflow-hidden rounded-[24px] bg-[#F7F7F7] p-6 md:min-h-[500px] md:p-8"
+              className="relative min-h-[280px] overflow-hidden rounded-[24px] bg-[#F7F7F7] p-6 md:min-h-[500px] md:p-8"
               variants={gridSlideUp}
               initial="initial"
               animate={isGridInView ? "open" : "initial"}
@@ -88,7 +89,7 @@ export default function GetToKnow() {
                   />
                 </div>
                 <motion.h2
-                  className="text-3xl md:text-[36px] font-normal pt-4 md:pt-5"
+                  className="text-2xl md:text-[36px] font-normal pt-4 md:pt-5"
                   variants={gridSlideUp}
                   initial="initial"
                   animate={isGridInView ? "open" : "initial"}
@@ -96,7 +97,7 @@ export default function GetToKnow() {
                   {item.title}
                 </motion.h2>
                 <motion.p
-                  className="text-xl md:text-2xl text-[#535353] pt-3 md:pt-[15px] leading-relaxed"
+                  className="text-base md:text-2xl text-[#535353] pt-3 md:pt-[15px] leading-relaxed"
                   variants={gridFadeIn}
                   initial="initial"
                   animate={isGridInView ? "open" : "initial"}

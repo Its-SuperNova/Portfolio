@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { memo, useLayoutEffect, useRef, useState } from "react";
 
 export const FloatingDock = ({
   items,
@@ -91,6 +91,7 @@ const FloatingDockDesktop = ({
     <motion.div
       onMouseMove={(e) => mouseX.set(e.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
+      data-dock-desktop=""
       className={cn(
         "mx-auto hidden md:flex h-16 gap-4 items-end rounded-2xl bg-neutral-900 px-4 pb-3 max-w-screen-md",
         className
@@ -104,7 +105,7 @@ const FloatingDockDesktop = ({
   );
 };
 
-function IconContainer({
+const IconContainer = memo(function IconContainer({
   mouseX,
   title,
   icon,
@@ -116,9 +117,36 @@ function IconContainer({
   href: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const boundsRef = useRef({ x: 0, width: 0 });
+
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const updateBounds = () => {
+      const rect = node.getBoundingClientRect();
+      boundsRef.current = { x: rect.x, width: rect.width };
+    };
+
+    updateBounds();
+    const observer = new ResizeObserver(updateBounds);
+    observer.observe(node);
+    const dock = node.closest("[data-dock-desktop]");
+    if (dock) observer.observe(dock);
+    window.addEventListener("resize", updateBounds);
+    window.addEventListener("scroll", updateBounds, { passive: true });
+    dock?.addEventListener("mouseenter", updateBounds);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateBounds);
+      window.removeEventListener("scroll", updateBounds);
+      dock?.removeEventListener("mouseenter", updateBounds);
+    };
+  }, []);
 
   const distance = useTransform(mouseX, (val) => {
-    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
+    const bounds = boundsRef.current;
     return val - bounds.x - bounds.width / 2;
   });
 
@@ -172,4 +200,4 @@ function IconContainer({
       </Link>
     </div>
   );
-}
+});

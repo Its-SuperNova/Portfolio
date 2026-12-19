@@ -49,12 +49,12 @@ export default function Home() {
         {isLoading && <Preloader onClose={closePreloader} />}
       </AnimatePresence>
       <Sidebar />
-      <FloatingDock />
+      <FloatingDock introReady={introReady} />
       <Landing introReady={introReady} />
       <Description />
       <Expertise />
       <Course />
-      <div className="min-h-screen px-5 md:px-12 mt-[50px] mb-16 md:mb-[100px] relative z-10">
+      <div className="min-h-screen px-0 md:px-12 mt-8 md:mt-[50px] mb-16 md:mb-[100px] relative z-10">
         <GetToKnow />
       </div>
       <SlidingImages />

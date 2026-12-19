@@ -6,8 +6,8 @@
   user-select: none;
 
   @media (max-width: 768px) {
-    top: 16px;
-    left: 16px;
+    top: max(12px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
   }
 
   .link{

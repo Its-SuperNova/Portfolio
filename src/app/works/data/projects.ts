@@ -602,7 +602,7 @@ export const projects: Project[] = [
     year: "2025",
     tags: [],
     category: "Frontend",
-    image: "/images/Sevvel-Impex.png",
+    image: "/images/Sevvel-Impex.webp",
     link: "/works/sevvel-impex",
     description:
       "Website for Sevvel Impex, a textile export company based in Tiruppur, India, covering fabric sourcing through global supply.",

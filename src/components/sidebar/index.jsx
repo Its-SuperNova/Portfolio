@@ -1,11 +1,15 @@
 'use client'
 import styles from './style.module.scss'
 import { useEffect, useState } from 'react';
-import Nav from './nav';
+import dynamic from 'next/dynamic';
 import { useAshwinChat } from './nav/useAshwinChat';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { useFooterInView } from '../hooks/useFooterInView';
+
+const loadNav = () => import('./nav');
+const Nav = dynamic(loadNav);
+
 export default function Home() {
 
   const [isActive, setIsActive] = useState(false);
@@ -27,6 +31,8 @@ export default function Home() {
           layout="position"
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           onClick={() => {setIsActive(!isActive)}}
+          onPointerEnter={() => { void loadNav(); }}
+          onFocus={() => { void loadNav(); }}
           className={styles.trigger}
         >
           <div className={styles.button}>

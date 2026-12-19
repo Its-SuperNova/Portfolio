@@ -56,9 +56,11 @@ export interface BrandingProject {
 export default function ProjectCard({
   project,
   index,
+  priority = false,
 }: {
   project: Project | CaseStudy | BrandingProject;
   index?: number;
+  priority?: boolean;
 }) {
   const [imageError, setImageError] = useState(false);
   const router = useRouter();
@@ -107,8 +109,8 @@ export default function ProjectCard({
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover transition-transform duration-700 md:group-hover:scale-105"
             onError={() => setImageError(true)}
-            priority
-            loading="eager"
+            priority={priority}
+            loading={priority ? "eager" : "lazy"}
           />
         ) : (
           <div className="w-full h-full bg-gray-200 flex items-center justify-center">

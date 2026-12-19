@@ -9,11 +9,11 @@ import { useFooterInView } from "../hooks/useFooterInView";
 import styles from "./style.module.scss";
 
 const HERO_FACE_LOGOS = [
-  "/images/ashhh-logos/Ashwin.png",
-  "/images/ashhh-logos/artist.png",
-  "/images/ashhh-logos/cap.png",
-  "/images/ashhh-logos/glass.png",
-  "/images/ashhh-logos/ashwin-music.png",
+  "/images/ashhh-logos/Ashwin.webp",
+  "/images/ashhh-logos/artist.webp",
+  "/images/ashhh-logos/cap.webp",
+  "/images/ashhh-logos/glass.webp",
+  "/images/ashhh-logos/ashwin-music.webp",
 ] as const;
 
 const LOGO_CYCLE_MS = 3500;
@@ -97,7 +97,7 @@ const BrandHeader: React.FC<BrandHeaderProps> = ({
         </div>
         <img
           className={styles.heroName}
-          src="/images/logos/ashwin-name.png"
+          src="/images/logos/ashwin-name.webp"
           alt="ashwin"
         />
       </Link>
