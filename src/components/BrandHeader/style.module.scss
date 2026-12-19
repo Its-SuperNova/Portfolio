@@ -8,6 +8,7 @@
   @media (max-width: 768px) {
     top: max(12px, env(safe-area-inset-top));
     left: max(12px, env(safe-area-inset-left));
+    z-index: 55;
   }
 
   .link{

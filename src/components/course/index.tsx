@@ -11,7 +11,7 @@ const CoursePage: React.FC = () => {
       <div className={styles.main}>
         <Description />
         <Grid />
-        <div className="flex justify-center pt-8 pb-16 md:pb-24">
+        <div className="flex justify-center pt-8">
           <InteractiveHoverButton
             text="View All Works"
             href="/works"

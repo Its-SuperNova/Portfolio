@@ -32,7 +32,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
           {...iconMotion}
           className="flex h-full w-full items-center justify-center"
         >
-          <SolarHome className="h-6 w-6" />
+          <SolarHome className="h-5 w-5" />
         </motion.div>
       ),
       href: "/",
@@ -44,7 +44,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
           {...iconMotion}
           className="flex h-full w-full items-center justify-center"
         >
-          <SolarCode className="h-6 w-6" />
+          <SolarCode className="h-5 w-5" />
         </motion.div>
       ),
       href: "/skills",
@@ -56,7 +56,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
           {...iconMotion}
           className="flex h-full w-full items-center justify-center"
         >
-          <SolarBox className="h-6 w-6" />
+          <SolarBox className="h-5 w-5" />
         </motion.div>
       ),
       href: "/works",
@@ -83,7 +83,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
           {...iconMotion}
           className="flex h-full w-full items-center justify-center"
         >
-          <SolarDocument className="h-6 w-6" />
+          <SolarDocument className="h-5 w-5" />
         </motion.div>
       ),
       href: "/blog",
@@ -95,7 +95,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
           {...iconMotion}
           className="flex h-full w-full items-center justify-center"
         >
-          <SolarFigma className="h-6 w-6" />
+          <SolarFigma className="h-5 w-5" />
         </motion.div>
       ),
       href: "https://www.figma.com/@ashhhh",
@@ -107,7 +107,7 @@ function Dock({ introReady = true }: { introReady?: boolean }) {
           {...iconMotion}
           className="flex h-full w-full items-center justify-center"
         >
-          <SolarLetter className="h-6 w-6" />
+          <SolarLetter className="h-5 w-5" />
         </motion.div>
       ),
       href: "/contact",

@@ -14,16 +14,11 @@ type Area = {
   title: string;
   text: string;
   color: string;
+  tag?: string;
   Illustration?: ComponentType;
 };
 
 const AREAS: Area[] = [
-  {
-    title: "AI Engineering",
-    text: "LLMs, RAG systems, AI agents, and AI-powered workflows.",
-    color: "#FDE8D8",
-    Illustration: DispatchIllustration,
-  },
   {
     title: "Development",
     text: "Frontend, full-stack applications, APIs, and database development.",
@@ -35,6 +30,13 @@ const AREAS: Area[] = [
     text: "UX research, wireframing, UI/UX design, and prototyping.",
     color: "#D3FAE7",
     Illustration: DesignIllustration,
+  },
+  {
+    title: "AI Engineering",
+    text: "LLMs, RAG systems, AI agents, and AI-powered workflows.",
+    color: "#FDE8D8",
+    tag: "Currently Learning",
+    Illustration: DispatchIllustration,
   },
   {
     title: "Branding & Identity",
@@ -161,7 +163,10 @@ export default function Expertise() {
                 )}
               </div>
               <div className={styles.content}>
-                <h3>{area.title}</h3>
+                <div className={styles.titleRow}>
+                  <h3>{area.title}</h3>
+                  {area.tag && <span className={styles.tag}>{area.tag}</span>}
+                </div>
                 <p>{area.text}</p>
               </div>
             </motion.article>

@@ -60,7 +60,7 @@ const FloatingDockMobile = ({
                     className={
                       item.title === "Asshhh"
                         ? "h-full w-full"
-                        : "flex h-6 w-6 items-center justify-center text-white [&_svg]:max-w-none [&_svg]:shrink-0"
+                        : "flex h-5 w-5 items-center justify-center text-white [&_svg]:max-w-none [&_svg]:shrink-0"
                     }
                   >
                     {item.icon}
