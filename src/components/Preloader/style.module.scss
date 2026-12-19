@@ -7,7 +7,50 @@
     position: fixed;
     z-index: 99;
     background-color: #000000;
-    svg{
+    .progressCluster{
+        position: absolute;
+        top: 32px;
+        right: 16px;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        @media (min-width: 768px) {
+            top: 40px;
+            right: 32px;
+        }
+    }
+    .progressCount{
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+        min-width: 2.75ch;
+        text-align: right;
+        line-height: 1;
+    }
+    .progress{
+        width: 96px;
+        min-width: 96px;
+        height: 8px;
+        border-radius: 999px;
+        background: #3a3a3a;
+        overflow: hidden;
+        @media (min-width: 768px) {
+            width: 120px;
+            min-width: 120px;
+        }
+    }
+    .progressFill{
+        display: block;
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: #ffffff;
+        transform-origin: left center;
+    }
+    .curve{
         position: absolute;
         top: 0;
         width: 100%;
@@ -16,31 +59,137 @@
             fill: #000000;
         }
     }
-    p{
-        display: flex;
-        color: white;
-        font-size: 32px;
-        align-items: center;
+    .portfolio{
         position: absolute;
-        z-index: 1;
-        margin-bottom: 100px;
-        font-weight: 300;
-        @media (min-width: 768px) {
-            font-size: 80px;
-            margin-bottom:0px;
+        right: 16px;
+        bottom: 12px;
+        z-index: 2;
+        width: max-content;
+        color: #ffffff;
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        @media (max-width: 768px) {
+            right: 12px;
+            bottom: 8px;
         }
-        span{
-            display: block;
-            width: 6px;
-            height: 6px;
-            background-color: white;
-            border-radius: 50%;
-            margin-right: 6px;
-            @media (min-width: 768px) {
-                width: 10px;
-                height: 10px;
-                margin-right: 10px;
+    }
+    .peaceSlot{
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        width: 0;
+        height: 32px;
+        margin-left: -6px;
+        flex-shrink: 0;
+    }
+    .peace{
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin-left: 2px;
+        flex-shrink: 0;
+        pointer-events: none;
+        user-select: none;
+    }
+    p{
+        display: block;
+        color: white;
+        font-size: 80px;
+        position: absolute;
+        left: 12px;
+        width: 60%;
+        bottom: 0;
+        z-index: 1;
+        margin: 0;
+        padding-bottom: 0.04em;
+        font-weight: 700;
+        line-height: 0.78;
+        letter-spacing: -0.085em;
+        text-align: left;
+        white-space: nowrap;
+        overflow: visible;
+        @media (min-width: 768px) {
+            left: 16px;
+            bottom: 0;
+        }
+        &.sizer{
+            visibility: hidden;
+            pointer-events: none;
+            .charClip{
+                clip-path: none;
             }
+        }
+        .char{
+            display: inline-block;
+            position: relative;
+            overflow: visible;
+            vertical-align: bottom;
+            line-height: inherit;
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            background: none;
+            border-radius: 0;
+        }
+        .charClip{
+            display: inline-block;
+            overflow: visible;
+            clip-path: inset(0 -0.45em 0 -0.12em);
+        }
+        .star{
+            position: absolute;
+            top: -0.08em;
+            right: 0.02em;
+            width: 0.18em;
+            height: 0.18em;
+            display: block;
+            pointer-events: none;
+            user-select: none;
+        }
+        .smiley{
+            position: absolute;
+            top: -0.06em;
+            right: -0.22em;
+            width: 0.3em;
+            height: 0.3em;
+            display: block;
+            pointer-events: none;
+            user-select: none;
+            z-index: 2;
+        }
+        .charInner{
+            display: inline-block;
+            width: auto;
+            height: auto;
+            margin: 0;
+            background: none;
+            border-radius: 0;
+            will-change: transform;
+        }
+        .scriptH{
+            display: inline-block;
+            position: relative;
+            top: 0.06em;
+            width: auto;
+            height: auto;
+            margin: 0;
+            background: none;
+            border-radius: 0;
+            font-weight: 400;
+            letter-spacing: 0;
+            line-height: 1;
+        }
+        .pixelS{
+            display: inline;
+            width: auto;
+            height: auto;
+            margin: 0;
+            background: none;
+            border-radius: 0;
+            font-weight: 700;
+            letter-spacing: 0;
         }
     }
 }

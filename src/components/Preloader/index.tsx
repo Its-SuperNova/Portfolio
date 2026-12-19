@@ -1,13 +1,144 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { DM_Sans, Kaushan_Script, Pixelify_Sans } from "next/font/google";
+import StrokeText from "@/components/ui/StrokeText";
+import NumberTicker from "@/components/ui/number-ticker-01";
 import styles from "./style.module.scss";
 import { motion } from "framer-motion";
-import { opacity, slideUp } from "./anim";
-const words = ["Ashhhh’s Portfolio"];
+import { slideUp } from "./anim";
 
-const Introduction: React.FC = () => {
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["700"],
+});
+
+const SHUFFLE_GLYPHS = "acenosuvxz*+?";
+const SHUFFLE_STEP_S = 0.06;
+const LETTER_RISE_S = 1.1;
+const LETTER_STAGGER_S = 0.055;
+const NAME_LETTER_COUNT = 7;
+const PEACE_DELAY_S = 2.4;
+const PEACE_SLIDE_S = 0.55;
+const PROGRESS_TAIL_S = 0.4;
+const PROGRESS_DURATION_S =
+  LETTER_RISE_S +
+  LETTER_STAGGER_S * (NAME_LETTER_COUNT - 1) +
+  PEACE_DELAY_S +
+  PEACE_SLIDE_S +
+  PROGRESS_TAIL_S;
+
+const pixelify = Pixelify_Sans({
+  subsets: ["latin"],
+  weight: "700",
+});
+
+const kaushan = Kaushan_Script({
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const words = ["Ashh’s"];
+
+// Sizes the name from a hidden copy already set in its final fonts, so the
+// visible name keeps one size while its letters change face.
+function measureInkWidth(el: HTMLElement) {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  return range.getBoundingClientRect().width;
+}
+
+function fitNameToWidth(
+  sizer: HTMLElement,
+  label: HTMLElement,
+  maxWidth: number
+) {
+  if (maxWidth <= 0) return;
+
+  let lo = 16;
+  let hi = 1400;
+
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    sizer.style.fontSize = `${mid}px`;
+    if (measureInkWidth(sizer) <= maxWidth) lo = mid;
+    else hi = mid - 1;
+  }
+
+  sizer.style.fontSize = `${lo}px`;
+  label.style.fontSize = `${lo}px`;
+}
+
+function PortfolioLockup() {
+  const slotRef = useRef<HTMLSpanElement>(null);
+  const peaceRef = useRef<HTMLImageElement>(null);
+
+  useGSAP(
+    () => {
+      const slot = slotRef.current;
+      const peace = peaceRef.current;
+      if (!slot || !peace) return;
+
+      gsap.set(slot, { width: 0 });
+      gsap.set(peace, { xPercent: 100 });
+
+      gsap
+        .timeline({ delay: PEACE_DELAY_S })
+        .to(slot, { width: 34, duration: PEACE_SLIDE_S, ease: "power3.out" })
+        .to(peace, { xPercent: 0, duration: PEACE_SLIDE_S, ease: "power3.out" }, "<");
+    },
+    { scope: slotRef }
+  );
+
+  return (
+    <div className={styles.portfolio}>
+      <StrokeText
+        text="Portfolio"
+        strokeColor="#ffffff"
+        fillColor="#ffffff"
+        strokeStyle="solid"
+        strokeWidth={1.4}
+        dashLength={10}
+        drawDuration={1.6}
+        fillDelay={0.2}
+        stagger={0.05}
+        ease="power2.out"
+        trigger="mount"
+        fillMode="wipe"
+        wipeFrom="left"
+        fontSize={36}
+        fontWeight={800}
+        letterSpacing={-1}
+        marching={false}
+        hoverRedraw={false}
+        shadow={false}
+        className="w-auto shrink-0"
+        shadowColor="#ffffff"
+        fontFamily="inherit"
+        reverse={false}
+      />
+      <span ref={slotRef} className={styles.peaceSlot}>
+        <img
+          ref={peaceRef}
+          className={styles.peace}
+          src="/images/preloader/peace.png"
+          alt=""
+        />
+      </span>
+    </div>
+  );
+}
+
+const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
   const [index, setIndex] = useState<number>(0);
+  const [showPortfolio, setShowPortfolio] = useState(false);
+  const introRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLParagraphElement>(null);
+  const sizerRef = useRef<HTMLParagraphElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const [loadPercent, setLoadPercent] = useState(0);
   const [dimension, setDimension] = useState<{ width: number; height: number }>(
     {
       width: 0,
@@ -18,6 +149,168 @@ const Introduction: React.FC = () => {
   useEffect(() => {
     setDimension({ width: window.innerWidth, height: window.innerHeight });
   }, []);
+
+  useLayoutEffect(() => {
+    const intro = introRef.current;
+    const label = labelRef.current;
+    const sizer = sizerRef.current;
+    if (!intro || !label || !sizer || dimension.width === 0) return;
+
+    const fit = () => fitNameToWidth(sizer, label, intro.clientWidth * 0.6);
+    fit();
+    void document.fonts?.ready.then(fit);
+
+    const ro = new ResizeObserver(fit);
+    ro.observe(intro);
+    return () => ro.disconnect();
+  }, [dimension.width, index]);
+
+  useGSAP(
+    () => {
+      const label = labelRef.current;
+      if (!label || dimension.width === 0) return;
+
+      const letters = label.querySelectorAll(`.${styles.charInner}`);
+      const hEl = label.querySelector<HTMLElement>("[data-slot='h']");
+      const sEl = label.querySelector<HTMLElement>("[data-slot='s']");
+      const starEl = label.querySelector<HTMLElement>("[data-slot='star']");
+      const smileyEl = label.querySelector<HTMLElement>("[data-slot='smiley']");
+      const sText = sEl?.firstChild;
+      if (!hEl || !sEl || !sText) return;
+
+      const scriptClasses = [styles.scriptH, kaushan.className];
+      const pixelClasses = [styles.pixelS, pixelify.className];
+
+      // s: cycles through glyphs, then lands in the pixel face.
+      const shuffleS = () => {
+        const progress = { t: 0 };
+        let lastStep = -1;
+        const duration = 1.1;
+        return gsap.to(progress, {
+          t: 1,
+          duration,
+          ease: "none",
+          onUpdate: () => {
+            const step = Math.floor((progress.t * duration) / SHUFFLE_STEP_S);
+            if (step === lastStep) return;
+            lastStep = step;
+            sText.nodeValue =
+              SHUFFLE_GLYPHS[Math.floor(Math.random() * SHUFFLE_GLYPHS.length)];
+          },
+          onComplete: () => {
+            sText.nodeValue = "s";
+            sEl.classList.add(...pixelClasses);
+          },
+        });
+      };
+
+      // h: turns edge-on, swaps face while hidden, springs back as script,
+      // then eases left to close the extra sidebearing the script face adds.
+      const hChar = hEl.parentElement?.parentElement as HTMLElement;
+      const prevChar = hChar?.previousElementSibling as HTMLElement | null;
+
+      const inkBox = (el: HTMLElement) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getBoundingClientRect();
+      };
+
+      const flipH = () =>
+        gsap
+          .timeline()
+          .set(hEl, { transformOrigin: "50% 50%", transformPerspective: 800 })
+          .to(hEl, { rotationY: 90, duration: 0.4, ease: "power2.in" })
+          .call(() => {
+            hEl.classList.add(...scriptClasses);
+          })
+          .fromTo(
+            hEl,
+            { rotationY: -90 },
+            {
+              rotationY: 0,
+              duration: 0.8,
+              ease: "back.out(2)",
+              immediateRender: false,
+            }
+          )
+          .to(hChar, {
+            duration: 0.55,
+            ease: "power3.out",
+            marginLeft: () => {
+              if (!prevChar) return 0;
+              const extra = inkBox(hEl).left - inkBox(prevChar).right;
+              const fontSize = parseFloat(getComputedStyle(label).fontSize) || 1;
+              return Math.min(0, fontSize * -0.04 - extra);
+            },
+          });
+
+      const fill = progressRef.current;
+      const displayed = { t: 0 };
+      const applyProgress = () => {
+        const pct = Math.min(displayed.t, 1) * 100;
+        if (fill) fill.style.width = `${pct}%`;
+        setLoadPercent(Math.round(pct));
+      };
+      applyProgress();
+      const progressTween = gsap.to(displayed, {
+        t: 1,
+        duration: PROGRESS_DURATION_S,
+        ease: "power2.inOut",
+        onUpdate: applyProgress,
+        onComplete: () => onClose?.(),
+      });
+
+      const timeline = gsap.timeline();
+      if (starEl) gsap.set(starEl, { scale: 0, opacity: 0, transformOrigin: "50% 50%" });
+      if (smileyEl) gsap.set(smileyEl, { y: "120%", opacity: 0 });
+      timeline.fromTo(
+        letters,
+        { y: "110%" },
+        {
+          y: 0,
+          duration: LETTER_RISE_S,
+          ease: "power3.out",
+          stagger: LETTER_STAGGER_S,
+          onComplete: () => {
+            label.querySelectorAll(`.${styles.charClip}`).forEach((char) => {
+              (char as HTMLElement).style.clipPath = "none";
+            });
+          },
+        }
+      );
+      timeline.addLabel("afterSlide");
+      timeline.call(() => setShowPortfolio(true), undefined, "afterSlide");
+      timeline.add(flipH(), "afterSlide-=0.25");
+      timeline.add(shuffleS(), "<");
+      if (starEl) {
+        timeline.fromTo(
+          starEl,
+          { scale: 0.35, opacity: 0 },
+          { scale: 1, duration: 0.6, ease: "back.out(2.4)" },
+          "afterSlide"
+        );
+        timeline.to(
+          starEl,
+          { opacity: 1, duration: 0.35, ease: "power2.out" },
+          "afterSlide"
+        );
+      }
+      if (smileyEl) {
+        timeline.fromTo(
+          smileyEl,
+          { y: "120%", opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+          "afterSlide"
+        );
+      }
+
+      return () => {
+        progressTween.kill();
+        timeline.kill();
+      };
+    },
+    { dependencies: [dimension.width, onClose], scope: labelRef }
+  );
 
   useEffect(() => {
     if (index === words.length - 1) return;
@@ -52,23 +345,99 @@ const Introduction: React.FC = () => {
     },
   };
 
+  // `landed` renders the name as it ends up: script h and pixel s.
+  const renderName = (landed: boolean, withStar = false) => (
+    <>
+      {"Ash".split("").map((char, i) => (
+        <span className={styles.char} key={`a-${i}`}>
+          <span className={styles.charClip}>
+            <span className={styles.charInner}>{char}</span>
+          </span>
+          {withStar && i === 0 && (
+            <img
+              data-slot="star"
+              className={styles.star}
+              src="/images/preloader/star.png"
+              alt=""
+            />
+          )}
+          {withStar && i === 2 && (
+            <img
+              data-slot="smiley"
+              className={styles.smiley}
+              src="/images/preloader/smiley.png"
+              alt=""
+            />
+          )}
+        </span>
+      ))}
+      <span className={styles.char}>
+        <span className={styles.charClip}>
+          <span
+            className={
+              landed
+                ? `${styles.charInner} ${styles.scriptH} ${kaushan.className}`
+                : styles.charInner
+            }
+            data-slot={landed ? undefined : "h"}
+          >
+            h
+          </span>
+        </span>
+      </span>
+      {"h’".split("").map((char, i) => (
+        <span className={styles.char} key={`b-${i}`}>
+          <span className={styles.charClip}>
+            <span className={styles.charInner}>{char}</span>
+          </span>
+        </span>
+      ))}
+      <span className={styles.char}>
+        <span className={styles.charClip}>
+          <span
+            className={
+              landed
+                ? `${styles.charInner} ${styles.pixelS} ${pixelify.className}`
+                : styles.charInner
+            }
+            data-slot={landed ? undefined : "s"}
+          >
+            s
+          </span>
+        </span>
+      </span>
+    </>
+  );
+
   return (
     <motion.div
       variants={slideUp}
       initial="initial"
       exit="exit"
-      className={styles.introduction}
+      className={`${styles.introduction} ${dmSans.className}`}
+      ref={introRef}
     >
       {dimension.width > 0 && (
         <>
-          <motion.p
-            variants={opacity}
-            initial="initial"
-            animate="enter"
-          >
-            {words[index]}
+          <div className={styles.progressCluster}>
+            <NumberTicker
+              value={loadPercent}
+              end={100}
+              decimals={0}
+              className={styles.progressCount}
+            />
+            <div className={styles.progress} role="progressbar" aria-label="Loading" aria-valuenow={loadPercent} aria-valuemin={0} aria-valuemax={100}>
+              <span ref={progressRef} className={styles.progressFill} />
+            </div>
+          </div>
+          <motion.p ref={labelRef} animate="enter">
+            {renderName(false, true)}
           </motion.p>
-          <svg>
+          <p ref={sizerRef} className={styles.sizer} aria-hidden="true">
+            {renderName(true)}
+          </p>
+          {showPortfolio && <PortfolioLockup />}
+          <svg className={styles.curve}>
             <motion.path variants={curve} initial="initial" exit="exit" />
           </svg>
         </>

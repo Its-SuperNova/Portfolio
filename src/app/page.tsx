@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import FloatingDock from "../dock/dock";
 import Landing from "../components/Landing";
 import Preloader from "../components/Preloader";
@@ -15,14 +15,10 @@ import Sidebar from "../components/sidebar";
 export default function Home() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [introReady, setIntroReady] = useState(false);
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setIsLoading(false);
-      setIntroReady(true);
-      window.scrollTo(0, 0);
-    }, 2000);
-
-    return () => clearTimeout(timeout);
+  const closePreloader = useCallback(() => {
+    setIsLoading(false);
+    setIntroReady(true);
+    window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -50,7 +46,7 @@ export default function Home() {
         </p>
       </div>
       <AnimatePresence mode="wait">
-        {isLoading && <Preloader />}
+        {isLoading && <Preloader onClose={closePreloader} />}
       </AnimatePresence>
       <Sidebar />
       <FloatingDock />
