@@ -53,7 +53,14 @@ const AIConversation = ({
 }: AIConversationProps) => {
   const shouldReduceMotion = useReducedMotion();
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const programmaticScroll = useRef(false);
+  const pinnedRef = useRef(true);
   const [isPinned, setIsPinned] = useState(true);
+
+  const setPinned = useCallback((next: boolean) => {
+    pinnedRef.current = next;
+    setIsPinned(next);
+  }, []);
 
   const measure = useCallback(() => {
     const viewport = viewportRef.current;
@@ -62,14 +69,24 @@ const AIConversation = ({
     }
     const distance =
       viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
-    setIsPinned(distance <= BOTTOM_THRESHOLD_PX);
-  }, []);
+    // Smooth "Jump to latest" fires scroll events mid-animation. Those are not
+    // the reader leaving the bottom, so they must not unpin the thread.
+    if (programmaticScroll.current) {
+      if (distance <= BOTTOM_THRESHOLD_PX) {
+        programmaticScroll.current = false;
+        setPinned(true);
+      }
+      return;
+    }
+    setPinned(distance <= BOTTOM_THRESHOLD_PX);
+  }, [setPinned]);
 
   const scrollToBottom = useCallback((behavior: ScrollBehavior) => {
     const viewport = viewportRef.current;
     if (!viewport) {
       return;
     }
+    programmaticScroll.current = behavior === "smooth";
     // Element.scrollTo is missing in jsdom and in a few older engines, and it is
     // not worth throwing over — assigning scrollTop lands in the same place,
     // just without the smoothing.
@@ -78,16 +95,18 @@ const AIConversation = ({
     } else {
       viewport.scrollTop = viewport.scrollHeight;
     }
-    setIsPinned(true);
-  }, []);
+    setPinned(true);
+  }, [setPinned]);
 
   // Layout effect, so the jump happens in the same frame the content grew and
   // the reader never sees a flash of the pre-scroll position.
+  // Instant follow is required while a reply streams: a smooth scroll lags the
+  // growing text, and the in-between scroll events would unpin the thread.
   useLayoutEffect(() => {
     if (isPinned) {
-      scrollToBottom(shouldReduceMotion ? "auto" : "smooth");
+      scrollToBottom("auto");
     }
-  }, [contentKey, isPinned, scrollToBottom, shouldReduceMotion]);
+  }, [contentKey, isPinned, scrollToBottom]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -96,18 +115,31 @@ const AIConversation = ({
     }
     // A resize observer catches content that grows without contentKey changing —
     // an image finishing loading, a details element opening.
-    const observer = new ResizeObserver(measure);
+    const observer = new ResizeObserver(() => {
+      if (pinnedRef.current) {
+        scrollToBottom("auto");
+        return;
+      }
+      measure();
+    });
     for (const child of Array.from(viewport.children)) {
       observer.observe(child);
     }
     return () => observer.disconnect();
-  }, [measure]);
+  }, [measure, scrollToBottom]);
 
   return (
     <div className={cn("relative min-h-0 w-full", className)}>
       <div
         className="h-full overflow-y-auto overscroll-contain"
+        data-lenis-prevent
         onScroll={measure}
+        onTouchMove={() => {
+          programmaticScroll.current = false;
+        }}
+        onWheel={() => {
+          programmaticScroll.current = false;
+        }}
         ref={viewportRef}
       >
         {children}

@@ -1,10 +1,10 @@
 import React from 'react'
 
-const LINK_PATTERN = /(https?:\/\/[^\s<>()]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
+const LINK_PATTERN = /(https?:\/\/[^\s<>()*]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
 const TRAILING_PUNCTUATION = /[.,!?;:]+$/;
+const BOLD_PATTERN = /\*\*([^*\n]+)\*\*/g;
 
-// Renders plain model text, turning URLs and email addresses into links.
-export default function MessageText({ text }) {
+function renderLinks(text, keyPrefix) {
   return text.split(LINK_PATTERN).map((part, index) => {
     if (index % 2 === 0) return part;
 
@@ -13,7 +13,7 @@ export default function MessageText({ text }) {
     const isEmail = !value.startsWith("http");
 
     return (
-      <React.Fragment key={index}>
+      <React.Fragment key={`${keyPrefix}-${index}`}>
         <a
           href={isEmail ? `mailto:${value}` : value}
           target={isEmail ? undefined : "_blank"}
@@ -24,5 +24,13 @@ export default function MessageText({ text }) {
         {trailing}
       </React.Fragment>
     );
+  });
+}
+
+// Renders plain model text as React nodes: **bold** spans, URLs and email addresses become links.
+export default function MessageText({ text }) {
+  return text.split(BOLD_PATTERN).map((part, index) => {
+    if (index % 2 === 0) return <React.Fragment key={index}>{renderLinks(part, index)}</React.Fragment>;
+    return <strong key={index}>{renderLinks(part, index)}</strong>;
   });
 }

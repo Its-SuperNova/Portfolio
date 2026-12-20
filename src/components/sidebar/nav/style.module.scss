@@ -8,14 +8,18 @@
     top: 0;
     z-index: 60;
     color: white;
+    overflow: hidden;
+    overscroll-behavior: contain;
 
     .body{
         box-sizing: border-box;
         height: 100%;
-        padding: 80px 20px 24px;
+        min-height: 0;
+        padding: 80px 0 24px 20px;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
+        overflow: hidden;
     }
 
     .chat{
@@ -26,6 +30,7 @@
 
     .chatActive{
         flex: 1;
+        overflow: hidden;
     }
 
     .actions{
@@ -82,18 +87,39 @@
 
     .thread{
         flex: 1;
+        min-height: 0;
         margin-bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
 
-        > div{
+        > div:first-child{
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
             scrollbar-width: thin;
             scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+
+            &::-webkit-scrollbar{
+                width: 6px;
+            }
+
+            &::-webkit-scrollbar-track{
+                background: transparent;
+            }
+
+            &::-webkit-scrollbar-thumb{
+                background: rgba(255, 255, 255, 0.22);
+                border-radius: 999px;
+            }
         }
     }
 
     .messages{
         box-sizing: border-box;
         min-height: 100%;
-        padding-right: 6px;
+        padding-right: 16px;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
@@ -104,7 +130,6 @@
     .botMessage{
         font-size: 14px;
         line-height: 1.55;
-        white-space: pre-wrap;
         overflow-wrap: anywhere;
 
         a{
@@ -127,29 +152,231 @@
         border-radius: 14px 14px 4px 14px;
         background: rgba(255, 255, 255, 0.08);
         color: #ffffff;
+        white-space: pre-wrap;
     }
 
     .botMessage{
         align-self: flex-start;
         max-width: 100%;
         color: rgba(255, 255, 255, 0.82);
+
+        strong{
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        :global([data-slot="streaming-response"]){
+            font-size: 14px;
+            line-height: 1.55;
+            color: inherit;
+        }
+
+        :global([data-slot="streaming-response"] > div){
+            gap: 10px;
+        }
+
+        a{
+            color: #ffffff;
+        }
+    }
+
+    .botReply{
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cards{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .card{
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+        line-height: 1.45;
+        color: rgba(255, 255, 255, 0.72);
+
+        p{
+            margin: 0;
+        }
+
+        a{
+            color: #ffffff;
+            text-decoration: underline;
+            text-decoration-color: rgba(255, 255, 255, 0.3);
+            text-underline-offset: 2px;
+            overflow-wrap: anywhere;
+
+            &:hover{
+                text-decoration-color: #ffffff;
+            }
+        }
+    }
+
+    .cardHeading{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .cardIcon,
+    .rowIcon{
+        display: block;
+        flex-shrink: 0;
+        max-width: none;
+        overflow: visible;
+        stroke: currentColor;
+    }
+
+    .cardIcon{
+        width: 18px;
+        height: 18px;
+        color: #ffffff;
+    }
+
+    .rowIcon{
+        width: 15px;
+        height: 15px;
+        color: rgba(255, 255, 255, 0.78);
+    }
+
+    .cardTitle{
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+    .cardText{
+        color: rgba(255, 255, 255, 0.65);
+    }
+
+    .contactList{
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        li{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+    }
+
+    .rowLabel{
+        flex-shrink: 0;
+        width: 62px;
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .availability{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+
+        .cardHeading{
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 420px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .metaRow{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin-top: 6px;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 12px;
+    }
+
+    .metaItem{
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .timeline{
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .timelineItem{
+        position: relative;
+        padding: 0 0 12px 18px;
+
+        &::before{
+            content: "";
+            position: absolute;
+            left: 3px;
+            top: 10px;
+            bottom: -2px;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        &:last-child{
+            padding-bottom: 0;
+
+            &::before{
+                display: none;
+            }
+        }
+    }
+
+    .timelineDot{
+        position: absolute;
+        left: 0;
+        top: 5px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.55);
+    }
+
+    .timelineDates{
+        display: block;
+        margin-bottom: 1px;
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 11.5px;
+    }
+
+    .timelineNote{
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 12px;
     }
 
     .loader{
         align-self: flex-start;
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(255, 255, 255, 0.72);
         font-size: 13px;
     }
 
     .error{
-        margin: 0 0 10px;
+        margin: 0 20px 10px 0;
         color: #ff8a80;
         font-size: 13px;
         line-height: 1.4;
     }
 
     .greeting{
-        margin: 0 0 18px;
+        margin: 0 20px 18px 0;
         color: #f2f2f2;
         font-family: Georgia, "Times New Roman", serif;
         font-size: 22px;
@@ -158,7 +385,7 @@
     }
 
     .suggestions{
-        margin: 0 0 32px;
+        margin: 0 20px 32px 0;
         padding: 0;
         list-style: none;
         display: flex;
@@ -201,8 +428,10 @@
 
     .ask{
         display: flex;
+        flex-shrink: 0;
         align-items: center;
         gap: 8px;
+        margin-right: 20px;
         padding: 0 8px 0 14px;
         height: 46px;
         border-radius: 4px;

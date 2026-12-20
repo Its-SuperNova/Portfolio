@@ -1,0 +1,12 @@
+export type * from "./achievement";
+export type * from "./career";
+export type * from "./common";
+export type * from "./education";
+export type * from "./experience";
+export type * from "./faq";
+export type * from "./freelance";
+export type * from "./learning";
+export type * from "./media";
+export type * from "./profile";
+export type * from "./project";
+export type * from "./skill";

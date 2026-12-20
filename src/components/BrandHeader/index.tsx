@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { slideUp } from "../Landing/animation";
+import { useLenis } from "lenis/react";
 import { useFooterInView } from "../hooks/useFooterInView";
 import styles from "./style.module.scss";
 
@@ -21,16 +22,66 @@ const LOGO_CYCLE_MS = 3500;
 type BrandHeaderProps = {
   entrance?: boolean;
   active?: boolean;
+  inverted?: boolean;
 };
 
 const BrandHeader: React.FC<BrandHeaderProps> = ({
   entrance = false,
   active = true,
+  inverted = false,
 }) => {
   const heroLogo = useRef<HTMLImageElement>(null);
   const [logoIndex, setLogoIndex] = useState(0);
   const isFirstLogoRender = useRef(true);
   const footerInView = useFooterInView();
+  const lenis = useLenis();
+  const [overLightSection, setOverLightSection] = useState(false);
+  const [footerBehindHeader, setFooterBehindHeader] = useState(false);
+
+  useEffect(() => {
+    if (!inverted) {
+      setOverLightSection(false);
+      setFooterBehindHeader(false);
+      return;
+    }
+
+    const update = () => {
+      const contact = document.getElementById("site-contact");
+      const footer = document.getElementById("site-footer");
+      if (!contact) {
+        setOverLightSection(false);
+      } else {
+        const { top, bottom } = contact.getBoundingClientRect();
+        setOverLightSection(top < 88 && bottom > 48);
+      }
+      if (!footer) {
+        setFooterBehindHeader(false);
+      } else {
+        setFooterBehindHeader(footer.getBoundingClientRect().top < 88);
+      }
+    };
+
+    update();
+
+    const contact = document.getElementById("site-contact");
+    const observer = contact
+      ? new IntersectionObserver(() => update(), {
+          threshold: [0, 0.01, 0.1, 0.25, 0.5, 1],
+        })
+      : null;
+    if (contact && observer) observer.observe(contact);
+
+    lenis?.on("scroll", update);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+
+    return () => {
+      observer?.disconnect();
+      lenis?.off("scroll", update);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [inverted, lenis]);
 
   useEffect(() => {
     HERO_FACE_LOGOS.forEach((src) => {
@@ -81,7 +132,15 @@ const BrandHeader: React.FC<BrandHeaderProps> = ({
 
   return (
     <motion.div
-      className={`${styles.heroBrand} ${footerInView ? styles.onFooter : ""}`}
+      className={`${styles.heroBrand} ${
+        inverted
+          ? footerBehindHeader || !overLightSection
+            ? styles.onFooter
+            : ""
+          : footerInView
+            ? styles.onFooter
+            : ""
+      }`}
       variants={entrance ? slideUp : undefined}
       initial={entrance ? "initial" : false}
       animate={entrance ? "enter" : undefined}

@@ -12,7 +12,12 @@ const SlidingImages: React.FC<{ backgroundColor?: string }> = ({ backgroundColor
   });
   const height = useTransform(scrollYProgress, [0, 0.9], [50, 0]);
   return (
-    <div ref={container} className={styles.slidingImages} style={{ backgroundColor }}>
+    <div
+      id="site-contact"
+      ref={container}
+      className={styles.slidingImages}
+      style={{ backgroundColor }}
+    >
       <Contact backgroundColor={backgroundColor} />
       <motion.div style={{ height }} className={styles.circleContainer}>
         <div className={styles.circle} style={{ backgroundColor }}></div>

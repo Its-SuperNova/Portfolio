@@ -1,11 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import styles from './style.module.scss';
 import { motion } from 'framer-motion';
 import { menuSlide } from '../anim';
 import Curve from './Curve';
 import MessageText from './MessageText';
+import BotReply from './BotReply';
+import ReplyCards, { getReplyCards } from './ReplyCards';
 import AIConversation from '@/components/smoothui/ai-conversation';
-import AILoader from '@/components/smoothui/ai-loader';
+import ChatStatus from './ChatStatus';
 import { MAX_USER_MESSAGE_CHARS } from '@/lib/ashwin-llm/limits';
 
 const SUGGESTIONS = [
@@ -17,32 +19,48 @@ const SUGGESTIONS = [
 export default function Nav({ chat, onClose }) {
   const { messages, isLoading, error, send, clear } = chat;
   const [question, setQuestion] = useState("");
+  const [revealedThrough, setRevealedThrough] = useState(() => messages.length - 1);
+  const [streamTick, setStreamTick] = useState(0);
   const inputRef = useRef(null);
   const wasLoading = useRef(isLoading);
   const hasMessages = messages.length > 0;
+  const streamingIndex =
+    messages.at(-1)?.role === "assistant" && revealedThrough < messages.length - 1
+      ? messages.length - 1
+      : -1;
+  const busy = isLoading || streamingIndex >= 0;
 
   // The input is disabled while a reply loads, which drops focus; hand it back afterwards.
   useEffect(() => {
-    if (wasLoading.current && !isLoading) inputRef.current?.focus();
-    wasLoading.current = isLoading;
-  }, [isLoading]);
+    if (wasLoading.current && !busy) inputRef.current?.focus();
+    wasLoading.current = busy;
+  }, [busy]);
 
   const submit = async (text) => {
     const content = text.trim();
-    if (!content || isLoading) return;
+    if (!content || busy) return;
     setQuestion("");
     const answered = await send(content);
     if (!answered) setQuestion((current) => current || content);
   };
 
+  const handleGrow = useCallback(() => {
+    setStreamTick((tick) => tick + 1);
+  }, []);
+
+  const handleSettled = useCallback((index) => {
+    setRevealedThrough((current) => Math.max(current, index));
+  }, []);
+
   const handleClear = () => {
     clear();
     setQuestion("");
+    setRevealedThrough(-1);
     inputRef.current?.focus();
   };
 
   return (
-    <motion.div variants={menuSlide} initial="initial" animate="enter" exit="exit" className={styles.menu}>
+    <motion.div variants={menuSlide} initial="initial" animate="enter" exit="exit" className={styles.menu} data-lenis-prevent>
         <div className={styles.actions}>
           <button type="button" className={styles.iconButton} onClick={handleClear} aria-label="Clear chat">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -62,19 +80,32 @@ export default function Nav({ chat, onClose }) {
             {hasMessages ? (
                 <AIConversation
                   className={styles.thread}
-                  contentKey={`${messages.length}-${isLoading}`}
+                  contentKey={`${messages.length}-${isLoading}-${streamTick}-${revealedThrough}`}
                   jumpButtonClassName="border-white/10 bg-[#1f1f1f]/90 text-white/80 hover:text-white"
                 >
                   <div className={styles.messages} role="log" aria-live="polite" aria-label="Conversation with Ashwin LLM">
-                    {messages.map((message, index) => (
-                      <div
-                        key={index}
-                        className={message.role === "user" ? styles.userMessage : styles.botMessage}
-                      >
-                        <MessageText text={message.content} />
-                      </div>
-                    ))}
-                    {isLoading && <AILoader className={styles.loader} label="Thinking" />}
+                    {messages.map((message, index) =>
+                      message.role === "user" ? (
+                        <div key={index} className={styles.userMessage}>
+                          <MessageText text={message.content} />
+                        </div>
+                      ) : (
+                        <div key={index} className={styles.botReply}>
+                          <div className={styles.botMessage}>
+                            <BotReply
+                              text={message.content}
+                              animate={index === streamingIndex}
+                              onGrow={handleGrow}
+                              onSettled={() => handleSettled(index)}
+                            />
+                          </div>
+                          {index !== streamingIndex && (
+                            <ReplyCards cards={getReplyCards(messages[index - 1]?.content, message.content)} />
+                          )}
+                        </div>
+                      ),
+                    )}
+                    {isLoading && <ChatStatus className={styles.loader} />}
                   </div>
                 </AIConversation>
             ) : (
@@ -83,7 +114,7 @@ export default function Nav({ chat, onClose }) {
                 <ul className={styles.suggestions}>
                   {SUGGESTIONS.map((suggestion) => (
                     <li key={suggestion}>
-                      <button type="button" onClick={() => submit(suggestion)} disabled={isLoading}>
+                      <button type="button" onClick={() => submit(suggestion)} disabled={busy}>
                         <span className={styles.arrow} aria-hidden="true">↳</span>
                         {suggestion}
                       </button>
@@ -113,10 +144,10 @@ export default function Nav({ chat, onClose }) {
                 placeholder="Ask about Ashwin..."
                 aria-label="Ask about Ashwin"
                 maxLength={MAX_USER_MESSAGE_CHARS}
-                disabled={isLoading}
+                disabled={busy}
                 autoComplete="off"
               />
-              <button type="submit" aria-label="Send" disabled={isLoading || !question.trim()}>
+              <button type="submit" aria-label="Send" disabled={busy || !question.trim()}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 19V5" />
                   <path d="m5 12 7-7 7 7" />

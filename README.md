@@ -286,6 +286,7 @@ This project is open source and available under the [MIT License](LICENSE).
 - **Vercel** for seamless deployment
 - **Framer Motion** for smooth animations
 - **Tailwind CSS** for utility-first styling
+- **[Rare UI](https://www.rareui.com)** for the inline AI status and streaming response in Ashwin LLM
 
 ---
 

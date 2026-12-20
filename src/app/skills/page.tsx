@@ -4,12 +4,14 @@ import React from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import Hero from "./components/hero";
-import Grid from "./components/bentoGrid";
+import SkillsShowcase from "./components/SkillsShowcase";
 import FloatingDock from "@/dock/dock";
 import Hire from "./components/Hire";
 import SlidingImages from "../../components/Projects";
 import Footer from "../../components/Footer";
 import Image from "next/image";
+import BrandHeader from "@/components/BrandHeader";
+import Sidebar from "@/components/sidebar";
 
 const Skills = () => {
   const githubImageRef = useRef(null);
@@ -17,48 +19,47 @@ const Skills = () => {
 
   return (
     <>
-      {/* SEO Content - Hidden but accessible to search engines */}
       <div className="sr-only">
         <h1>
           Skills & Expertise - Ashwin Chandrasekar (Ashhhh) Creative Developer
         </h1>
         <p>
-          Explore Ashwin Chandrasekar&apos;s comprehensive skills and expertise
-          in web development, design, and modern technologies. Specializing in
-          React, Next.js, Framer Motion, TypeScript, and creative digital
-          solutions.
+          Explore Ashwin Chandrasekar&apos;s skills across software development,
+          frontend engineering, UI/UX and product design, backend development,
+          and AI application engineering.
         </p>
         <p>
-          Ashhhh skills include frontend development, UI/UX design, animation,
-          and full-stack web development. View detailed breakdown of technical
-          skills, design capabilities, and development expertise.
+          Core expertise includes programming languages, frontend development
+          with React and Next.js, UI/UX design with Figma and Framer, and
+          engineering foundations such as data structures, operating systems
+          and system design.
         </p>
         <p>
-          Expert in modern web technologies including JavaScript, TypeScript,
-          Tailwind CSS, GSAP, Lenis, and various frontend frameworks. Available
-          for hire as a creative developer and designer.
+          Technical toolkit includes Node.js, NestJS, Express.js, PostgreSQL,
+          Neon, Redis, MySQL, Gemini API, GSAP, Framer Motion, Lenis,
+          LottieFiles, Jest and Vitest.
         </p>
       </div>
 
-      <div className="bg-black overflow-hidden">
+      <div className="overflow-x-hidden bg-black">
+        <BrandHeader inverted />
+        <Sidebar />
         <FloatingDock />
         <Hero />
-        <div className="flex items-center justify-center ">
-          <Grid />
-        </div>
+        <SkillsShowcase />
         <div
-          className="w-full flex justify-center items-center mb-[100px]"
+          className="mb-16 flex w-full items-center justify-center px-4 sm:mb-[100px] sm:px-8"
           ref={githubImageRef}
         >
           <motion.div
-            initial={{ y: 100, opacity: 0 }}
+            className="w-full max-w-[1325px]"
+            initial={{ y: 18, opacity: 0 }}
             animate={
-              githubImageInView ? { y: 0, opacity: 1 } : { y: 100, opacity: 0 }
+              githubImageInView ? { y: 0, opacity: 1 } : { y: 18, opacity: 0 }
             }
             transition={{
-              duration: 1.2,
-              ease: [0.25, 0.46, 0.45, 0.94],
-              opacity: { duration: 0.8, ease: "easeOut" },
+              duration: 0.55,
+              ease: [0.22, 1, 0.36, 1],
             }}
           >
             <Image
@@ -66,6 +67,7 @@ const Skills = () => {
               alt="GitHub"
               width={1325}
               height={1000}
+              className="h-auto w-full"
             />
           </motion.div>
         </div>
