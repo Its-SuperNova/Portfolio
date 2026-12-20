@@ -1,0 +1,115 @@
+.hero {
+  position: relative;
+  z-index: 1;
+}
+
+.heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em 0.28em;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2.25rem, 8vw, 6.25rem);
+  line-height: 1.1;
+  color: #fff;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+}
+
+.word {
+  display: inline-block;
+}
+
+.pixelLetter {
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.scriptT {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.28em;
+  line-height: 0.72;
+  letter-spacing: 0;
+  transform: translateY(-0.04em);
+}
+
+.withWord {
+  position: relative;
+}
+
+.hWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.withIcons {
+  position: absolute;
+  right: 0;
+  top: 0.9em;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.012em;
+  padding-top: 0.06em;
+  pointer-events: none;
+  color: #fff;
+}
+
+.withIcons svg {
+  display: block;
+  width: 0.26em;
+  height: 0.26em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pointerWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.8em;
+  height: 0.82em;
+  margin-inline: -0.24em;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.pointer {
+  display: block;
+  width: 1.12em;
+  height: 1.12em;
+  max-width: none;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  animation: pointer-spin 10s linear infinite;
+}
+
+@keyframes pointer-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pointer {
+    animation: none;
+  }
+}

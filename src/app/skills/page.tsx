@@ -3,7 +3,6 @@
 import React from "react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import Hero from "./components/hero";
 import SkillsShowcase from "./components/SkillsShowcase";
 import FloatingDock from "@/dock/dock";
 import Hire from "./components/Hire";
@@ -45,7 +44,6 @@ const Skills = () => {
         <BrandHeader inverted />
         <Sidebar />
         <FloatingDock />
-        <Hero />
         <SkillsShowcase />
         <div
           className="mb-16 flex w-full items-center justify-center px-4 sm:mb-[100px] sm:px-8"

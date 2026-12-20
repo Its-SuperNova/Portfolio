@@ -1,8 +1,64 @@
+.introSection {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.strokeLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.strokeBg,
+.strokeBgRight {
+  position: absolute;
+  top: 0;
+  z-index: 0;
+  display: block;
+  height: auto;
+  max-width: none;
+  overflow: visible;
+  opacity: 0.8;
+  pointer-events: none;
+  user-select: none;
+}
+
+.strokeBg {
+  left: 0;
+  width: min(680px, 58vw);
+  transform: translate(-12%, 0%);
+}
+
+.strokeBgRight {
+  right: 0;
+  width: min(320px, 28vw);
+  transform: translate(14%, -8%);
+}
+
+.strokeBg path,
+.strokeBgRight path {
+  stroke-dasharray: 0 99999;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.introInner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 16px 8px;
+}
+
 .showcase {
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 8px 16px 56px;
+  padding: 48px 16px 56px;
   display: flex;
   flex-direction: column;
   gap: 56px;
@@ -452,8 +508,12 @@
 }
 
 @media (min-width: 640px) {
+  .introInner {
+    padding: 0 32px 12px;
+  }
+
   .showcase {
-    padding: 12px 32px 72px;
+    padding: 56px 32px 72px;
     gap: 64px;
   }
 
@@ -593,6 +653,16 @@
    Illustrations are hidden on mobile.
    ============================================================ */
 @media (max-width: 639px) {
+  .strokeBg {
+    width: min(230px, 56vw);
+    transform: translate(-16%, -2%);
+  }
+
+  .strokeBgRight {
+    width: min(128px, 32vw);
+    transform: translate(18%, -10%);
+  }
+
   .illustrationSlot {
     display: none;
   }

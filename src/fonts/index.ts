@@ -29,3 +29,11 @@ export const caveat = localFont({
   weight: "500",
   display: "swap",
 });
+
+export const corinthia = localFont({
+  src: [
+    { path: "./corinthia-latin-400.woff2", weight: "400" },
+    { path: "./corinthia-latin-700.woff2", weight: "700" },
+  ],
+  display: "swap",
+});
