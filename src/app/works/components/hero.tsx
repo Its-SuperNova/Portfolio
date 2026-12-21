@@ -21,19 +21,32 @@ type Tab = (typeof TABS)[number];
 const PRIMARY_RED = "#AC0302";
 
 const SHOWN_DEVELOPMENT_PROJECTS = [
-  "apple-clone",
   "duchess-pastry",
-  "sevvel-impex",
+  "apple-clone",
   "learnlogicify-landing-lms",
+  "sevvel-impex",
 ];
-const developmentProjects = projects.filter((project) =>
-  SHOWN_DEVELOPMENT_PROJECTS.includes(project.url),
-);
+const developmentProjects = SHOWN_DEVELOPMENT_PROJECTS.flatMap((url) => {
+  const project = projects.find((item) => item.url === url);
+  return project ? [project] : [];
+});
 
 const getItemsForTab = (tab: Tab) => {
   switch (tab) {
-    case "All":
-      return [...developmentProjects, ...caseStudies, ...brandingProjects];
+    case "All": {
+      const duchess = developmentProjects.find(
+        (project) => project.url === "duchess-pastry",
+      );
+      const remainingDevelopment = developmentProjects.filter(
+        (project) => project.url !== "duchess-pastry",
+      );
+      return [
+        ...(duchess ? [duchess] : []),
+        ...caseStudies,
+        ...brandingProjects,
+        ...remainingDevelopment,
+      ];
+    }
     case "Design":
       return caseStudies;
     case "Development":

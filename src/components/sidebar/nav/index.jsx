@@ -22,8 +22,37 @@ export default function Nav({ chat, onClose }) {
   const [revealedThrough, setRevealedThrough] = useState(() => messages.length - 1);
   const [streamTick, setStreamTick] = useState(0);
   const inputRef = useRef(null);
+  const menuRef = useRef(null);
   const wasLoading = useRef(isLoading);
   const hasMessages = messages.length > 0;
+
+  // Mobile browsers report 100vh as the large viewport, so a full-height panel
+  // can extend under the URL bar / bottom toolbar. Track the visible viewport.
+  useEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+
+    const sync = () => {
+      const viewport = window.visualViewport;
+      const height = Math.round(viewport?.height ?? window.innerHeight);
+      const offsetTop = Math.round(viewport?.offsetTop ?? 0);
+      menu.style.height = `${height}px`;
+      menu.style.top = `${offsetTop}px`;
+    };
+
+    sync();
+    window.visualViewport?.addEventListener("resize", sync);
+    window.visualViewport?.addEventListener("scroll", sync);
+    window.addEventListener("resize", sync);
+    window.addEventListener("orientationchange", sync);
+
+    return () => {
+      window.visualViewport?.removeEventListener("resize", sync);
+      window.visualViewport?.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("orientationchange", sync);
+    };
+  }, []);
   const streamingIndex =
     messages.at(-1)?.role === "assistant" && revealedThrough < messages.length - 1
       ? messages.length - 1
@@ -60,7 +89,7 @@ export default function Nav({ chat, onClose }) {
   };
 
   return (
-    <motion.div variants={menuSlide} initial="initial" animate="enter" exit="exit" className={styles.menu} data-lenis-prevent>
+    <motion.div ref={menuRef} variants={menuSlide} initial="initial" animate="enter" exit="exit" className={styles.menu} data-lenis-prevent>
         <div className={styles.actions}>
           <button type="button" className={styles.iconButton} onClick={handleClear} aria-label="Clear chat">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
