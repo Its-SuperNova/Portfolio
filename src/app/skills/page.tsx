@@ -40,7 +40,7 @@ const Skills = () => {
         </p>
       </div>
 
-      <div className="overflow-x-hidden bg-black">
+      <div className="overflow-x-hidden bg-black" data-canvas="dark">
         <BrandHeader inverted />
         <Sidebar />
         <FloatingDock />

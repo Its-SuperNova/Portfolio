@@ -6,6 +6,7 @@ import { useAshwinChat } from './nav/useAshwinChat';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { useFooterInView } from '../hooks/useFooterInView';
+import { useChatScrollLock } from './useChatScrollLock';
 
 const loadNav = () => import('./nav');
 const Nav = dynamic(loadNav);
@@ -17,6 +18,7 @@ export default function Home() {
   const footerInView = useFooterInView();
   // Lives here (not in Nav) so the conversation survives closing the panel and navigating.
   const chat = useAshwinChat();
+  useChatScrollLock(isActive);
 
   useEffect( () => {
     if(isActive) setIsActive(false)
@@ -58,8 +60,19 @@ export default function Home() {
       </div>
 
     </div>
-    <AnimatePresence mode="wait">
-      {isActive && <Nav chat={chat} onClose={() => setIsActive(false)} />}
+    <AnimatePresence>
+      {isActive && (
+        <motion.div
+          key="ashwin-chat-backdrop"
+          className={styles.backdrop}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          aria-hidden="true"
+        />
+      )}
+      {isActive && <Nav key="ashwin-chat-panel" chat={chat} onClose={() => setIsActive(false)} />}
     </AnimatePresence>
     </>
   )

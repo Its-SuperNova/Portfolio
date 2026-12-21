@@ -9,6 +9,7 @@ import ReplyCards, { getReplyCards } from './ReplyCards';
 import AIConversation from '@/components/smoothui/ai-conversation';
 import ChatStatus from './ChatStatus';
 import { MAX_USER_MESSAGE_CHARS } from '@/lib/ashwin-llm/limits';
+import { useChatViewport } from './useChatViewport';
 
 const SUGGESTIONS = [
   "Who is Ashwin beyond the screen?",
@@ -25,34 +26,7 @@ export default function Nav({ chat, onClose }) {
   const menuRef = useRef(null);
   const wasLoading = useRef(isLoading);
   const hasMessages = messages.length > 0;
-
-  // Mobile browsers report 100vh as the large viewport, so a full-height panel
-  // can extend under the URL bar / bottom toolbar. Track the visible viewport.
-  useEffect(() => {
-    const menu = menuRef.current;
-    if (!menu) return;
-
-    const sync = () => {
-      const viewport = window.visualViewport;
-      const height = Math.round(viewport?.height ?? window.innerHeight);
-      const offsetTop = Math.round(viewport?.offsetTop ?? 0);
-      menu.style.height = `${height}px`;
-      menu.style.top = `${offsetTop}px`;
-    };
-
-    sync();
-    window.visualViewport?.addEventListener("resize", sync);
-    window.visualViewport?.addEventListener("scroll", sync);
-    window.addEventListener("resize", sync);
-    window.addEventListener("orientationchange", sync);
-
-    return () => {
-      window.visualViewport?.removeEventListener("resize", sync);
-      window.visualViewport?.removeEventListener("scroll", sync);
-      window.removeEventListener("resize", sync);
-      window.removeEventListener("orientationchange", sync);
-    };
-  }, []);
+  useChatViewport(menuRef);
   const streamingIndex =
     messages.at(-1)?.role === "assistant" && revealedThrough < messages.length - 1
       ? messages.length - 1
@@ -138,7 +112,7 @@ export default function Nav({ chat, onClose }) {
                   </div>
                 </AIConversation>
             ) : (
-              <>
+              <div className={styles.empty} data-lenis-prevent>
                 <h3 className={styles.greeting}>Hey, what&apos;s up?</h3>
                 <ul className={styles.suggestions}>
                   {SUGGESTIONS.map((suggestion) => (
@@ -150,11 +124,12 @@ export default function Nav({ chat, onClose }) {
                     </li>
                   ))}
                 </ul>
-              </>
+              </div>
             )}
             {error && <p className={styles.error} role="alert">{error}</p>}
             <form
               className={styles.ask}
+              autoComplete="off"
               onSubmit={(e) => {
                 e.preventDefault();
                 submit(question);
@@ -163,6 +138,7 @@ export default function Nav({ chat, onClose }) {
               <input
                 ref={inputRef}
                 type="text"
+                inputMode="text"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 onKeyDown={(e) => {
@@ -175,6 +151,13 @@ export default function Nav({ chat, onClose }) {
                 maxLength={MAX_USER_MESSAGE_CHARS}
                 disabled={busy}
                 autoComplete="off"
+                autoCorrect="on"
+                autoCapitalize="sentences"
+                spellCheck={true}
+                enterKeyHint="send"
+                data-1p-ignore="true"
+                data-lpignore="true"
+                data-form-type="other"
               />
               <button type="submit" aria-label="Send" disabled={busy || !question.trim()}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

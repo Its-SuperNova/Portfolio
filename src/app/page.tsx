@@ -22,7 +22,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="main overflow-hidden m-0">
+    <main className="main overflow-hidden m-0 bg-white" data-canvas="hero">
       {/* SEO Content - Hidden but accessible to search engines */}
       <div className="sr-only">
         <h1>

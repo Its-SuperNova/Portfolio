@@ -37,7 +37,7 @@ export default function ProjectPage() {
   }
 
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden bg-white">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

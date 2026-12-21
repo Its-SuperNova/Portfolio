@@ -2,6 +2,7 @@ import "./globals.css";
 import { dmSans } from "@/fonts";
 import { ReactNode } from "react";
 import SmoothScroll from "../components/hooks/smoothscroll";
+import SafariCanvasTint from "../components/hooks/SafariCanvasTint";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -10,6 +11,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 };
 
 export const metadata = {
@@ -155,6 +157,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <head>
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <script
+          id="ios-safari-flag"
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var u=navigator.userAgent||"";var iOS=/iP(hone|ad|od)/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);var safari=iOS&&!/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|Chrome|Chromium|Android/.test(u);if(safari)document.documentElement.setAttribute("data-ios-safari","");}catch(e){}})();',
+          }}
+        />
         <Script
           id="structured-data"
           type="application/ld+json"
@@ -164,7 +173,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
         />
       </head>
       <body className={dmSans.className}>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <SafariCanvasTint />
+          {children}
+        </SmoothScroll>
         <Analytics />
         <SpeedInsights />
       </body>

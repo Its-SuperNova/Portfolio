@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 const WorksPage = () => {
   return (
-    <div>
+    <div className="bg-white">
       {/* SEO Content - Hidden but accessible to search engines */}
       <div className="sr-only">
         <h1>

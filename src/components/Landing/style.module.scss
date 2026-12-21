@@ -11,8 +11,19 @@
     height: 100vh;
     height: 100dvh;
     min-height: 100svh;
+    min-height: 100lvh;
     overflow: hidden;
     background-color: #fdfad8;
+
+    @media (max-width: 768px) {
+        /* Fit the hero to the visible mobile viewport so the mountain
+           stays fully on screen in Chrome, Firefox, and Android. */
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        min-height: 100vh;
+        min-height: 100svh;
+    }
 
     .heroNameBackdrop{
       position: absolute;
@@ -31,12 +42,12 @@
       @media (max-width: 768px) {
         align-items: flex-end;
         padding-top: 88px;
-        padding-bottom: calc(38vh + 72px);
+        padding-bottom: calc(52vh + 72px);
       }
 
       @media (max-width: 480px) {
         padding-top: 76px;
-        padding-bottom: calc(38vh + 68px);
+        padding-bottom: calc(52vh + 68px);
       }
     }
 
@@ -175,8 +186,8 @@
 
       @media (max-width: 768px) {
         aspect-ratio: auto;
-        height: 38vh;
-        min-height: 220px;
+        height: 52vh;
+        min-height: 280px;
       }
     }
 
@@ -210,7 +221,7 @@
       @media (max-width: 768px) {
         left: 16px;
         right: auto;
-        bottom: calc(38vh + 10px);
+        bottom: calc(52vh + 10px);
         text-align: left;
         font-size: 10px;
       }
@@ -232,7 +243,7 @@
       }
 
       @media (max-width: 768px) {
-        width: min(62vw, 280px);
+        width: min(88vw, 380px);
       }
     }
     
@@ -269,4 +280,38 @@
       }
     }
   }
-  
+
+/* iOS Safari only: dvh/svh stop above the Liquid Glass toolbar.
+   lvh reaches under it; the extra length covers the remaining
+   toolbar reserve so the next white section does not show through.
+   iOS Chrome uses a webview whose viewport already ends above its
+   toolbar, so the same extra height would crop the mountain. */
+:global(html[data-ios-safari]) .landing {
+    @media (max-width: 768px) {
+        height: auto;
+        min-height: calc(100vh + 4rem);
+        min-height: calc(100lvh + 4rem);
+    }
+}
+
+/* iOS Chrome and other non-Safari iOS browsers keep a viewport-height
+   hero, so the bottom-anchored copy sits 4rem higher than in Safari.
+   Shift the title group and location together by that same amount. */
+@supports (-webkit-touch-callout: none) {
+    @media (max-width: 768px) {
+        :global(html:not([data-ios-safari])) .landing .heroNameBackdrop {
+            padding-bottom: calc(52vh + 72px - 4rem);
+        }
+
+        :global(html:not([data-ios-safari])) .landing .heroLocation {
+            bottom: calc(52vh + 10px - 4rem);
+        }
+    }
+
+    @media (max-width: 480px) {
+        :global(html:not([data-ios-safari])) .landing .heroNameBackdrop {
+            padding-bottom: calc(52vh + 68px - 4rem);
+        }
+    }
+}
+

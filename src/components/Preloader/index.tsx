@@ -132,7 +132,11 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
   );
 
   useEffect(() => {
-    setDimension({ width: window.innerWidth, height: window.innerHeight });
+    const intro = introRef.current;
+    setDimension({
+      width: intro?.offsetWidth || window.innerWidth,
+      height: intro?.offsetHeight || window.innerHeight,
+    });
   }, []);
 
   useLayoutEffect(() => {
@@ -402,6 +406,7 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
       initial="initial"
       exit="exit"
       className={`${styles.introduction} ${dmSans.className}`}
+      data-preloader=""
       ref={introRef}
     >
       {dimension.width > 0 && (

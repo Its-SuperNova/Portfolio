@@ -24,7 +24,7 @@ const BrandingPage = ({ params }: BrandingPageProps) => {
   }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <div className="mx-auto pt-16 md:pt-28">
         {/* Back Button */}
         <div className="max-w-[1200px] md:mx-auto mx-[20px]">

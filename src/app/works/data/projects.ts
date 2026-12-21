@@ -606,6 +606,7 @@ export const projects: Project[] = [
     link: "/works/sevvel-impex",
     description:
       "Website for Sevvel Impex, a textile export company based in Tiruppur, India, covering fabric sourcing through global supply.",
+    livePreview: "https://sevvel-impex.com/",
     freelance: true,
   },
 ];

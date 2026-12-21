@@ -7,6 +7,20 @@ body {
     margin: 0px;
     max-width: 100%;
     overflow-x: clip;
+    min-height: 100%;
+    min-height: 100dvh;
+    min-height: 100lvh;
+    background-color: #ffffff;
+}
+
+html:has([data-canvas="hero"]),
+body:has([data-canvas="hero"]) {
+    background-color: #fdfad8;
+}
+
+html:has([data-canvas="dark"]),
+body:has([data-canvas="dark"]) {
+    background-color: #000000;
 }
 
 img,
@@ -92,7 +106,7 @@ body {
     @apply border-border;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
     }
 }
 
