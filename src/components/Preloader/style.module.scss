@@ -1,6 +1,8 @@
 .introduction{
     height: 100vh;
     height: 100dvh;
+    min-height: 100vh;
+    min-height: 100svh;
     min-height: 100lvh;
     width: 100%;
     display: flex;
@@ -60,6 +62,10 @@
         top: 0;
         width: 100%;
         height: calc(100% + 300px);
+        @media (max-width: 768px) {
+            height: calc(100% + 300px + env(safe-area-inset-bottom, 0px));
+        }
+        overflow: visible;
         path{
             fill: #000000;
         }
@@ -221,8 +227,8 @@
 :global(html[data-ios-safari]) .introduction {
     @media (max-width: 768px) {
         margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-        height: calc(100dvh + env(safe-area-inset-top, 0px));
-        min-height: calc(100lvh + env(safe-area-inset-top, 0px) + 4rem);
+        height: calc(100dvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
+        min-height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 4rem);
 
         .progressCluster {
             top: calc(max(20px, env(safe-area-inset-top)) + env(safe-area-inset-top, 0px));

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { dmSans, kaushanScript as kaushan, pixelifySans as pixelify } from "@/fonts";
@@ -28,6 +29,53 @@ const words = ["Ashh’s"];
 
 // Sizes the name from a hidden copy already set in its final fonts, so the
 // visible name keeps one size while its letters change face.
+function readSafeAreaInset(edge: "top" | "bottom") {
+  const probe = document.createElement("div");
+  probe.style.cssText = `position:fixed;left:0;${edge}:0;width:0;height:0;padding-${edge}:env(safe-area-inset-${edge}, 0px);visibility:hidden;pointer-events:none;`;
+  document.body.appendChild(probe);
+  const inset =
+    parseFloat(getComputedStyle(probe).getPropertyValue(`padding-${edge}`)) || 0;
+  probe.remove();
+  return inset;
+}
+
+function isMobileViewport() {
+  return window.matchMedia("(max-width: 768px)").matches;
+}
+
+function visibleViewportBottom() {
+  const visual = window.visualViewport;
+  const visualBottom = visual ? visual.offsetTop + visual.height : 0;
+  return Math.max(
+    window.innerHeight,
+    document.documentElement.clientHeight,
+    visualBottom
+  );
+}
+
+// Stretch the animated surface to the visible viewport bottom and the
+// bottom safe area when CSS viewport units fall short.
+function coverViewport(intro: HTMLElement) {
+  // Exit animates `top`, so only measure coverage while the layer is at rest.
+  if (parseFloat(intro.style.top || "0") < -1) return;
+  const rect = intro.getBoundingClientRect();
+  const safeBottom = isMobileViewport() ? readSafeAreaInset("bottom") : 0;
+  const needed = Math.ceil(visibleViewportBottom() + safeBottom - rect.top);
+  if (needed > intro.offsetHeight) {
+    intro.style.minHeight = `${needed}px`;
+  }
+}
+
+// Distance from the preloader's current bottom edge to the physical top of
+// the screen, including the iOS status-bar / Dynamic Island safe area.
+function measureExitTravel(intro: HTMLElement) {
+  const rect = intro.getBoundingClientRect();
+  const safeTop = isMobileViewport() ? readSafeAreaInset("top") : 0;
+  const viewportTop = window.visualViewport?.offsetTop ?? 0;
+  const physicalTop = Math.min(0, viewportTop, rect.top, -safeTop);
+  return Math.max(0, Math.ceil(rect.bottom - physicalTop));
+}
+
 function measureInkWidth(el: HTMLElement) {
   const range = document.createRange();
   range.selectNodeContents(el);
@@ -130,13 +178,28 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
       height: 0,
     }
   );
+  const [exitTravel, setExitTravel] = useState(0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const intro = introRef.current;
-    setDimension({
-      width: intro?.offsetWidth || window.innerWidth,
-      height: intro?.offsetHeight || window.innerHeight,
-    });
+    if (!intro) return;
+
+    const measure = () => {
+      coverViewport(intro);
+      setDimension({
+        width: intro.offsetWidth || window.innerWidth,
+        height: intro.offsetHeight || window.innerHeight,
+      });
+      setExitTravel(measureExitTravel(intro));
+    };
+
+    measure();
+    window.addEventListener("resize", measure);
+    window.visualViewport?.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.visualViewport?.removeEventListener("resize", measure);
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -248,7 +311,20 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
         duration: PROGRESS_DURATION_S,
         ease: "power2.inOut",
         onUpdate: applyProgress,
-        onComplete: () => onClose?.(),
+        onComplete: () => {
+          const intro = introRef.current;
+          if (intro) {
+            flushSync(() => {
+              coverViewport(intro);
+              setDimension({
+                width: intro.offsetWidth || window.innerWidth,
+                height: intro.offsetHeight || window.innerHeight,
+              });
+              setExitTravel(measureExitTravel(intro));
+            });
+          }
+          onClose?.();
+        },
       });
 
       const timeline = gsap.timeline();
@@ -402,6 +478,7 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
 
   return (
     <motion.div
+      custom={exitTravel || dimension.height || 0}
       variants={slideUp}
       initial="initial"
       exit="exit"
@@ -444,7 +521,7 @@ const Introduction: React.FC<{ onClose?: () => void }> = ({ onClose }) => {
           {showPortfolio && (
             <PortfolioLockup compact={dimension.width < 768} />
           )}
-          <svg className={styles.curve}>
+          <svg className={styles.curve} overflow="visible">
             <motion.path variants={curve} initial="initial" exit="exit" />
           </svg>
         </>

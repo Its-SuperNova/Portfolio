@@ -14,6 +14,7 @@ import GetToKnow from "@/components/GetToKnow";
 import Sidebar from "../components/sidebar";
 export default function Home() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [preloaderMounted, setPreloaderMounted] = useState(true);
   const [introReady, setIntroReady] = useState(false);
   const closePreloader = useCallback(() => {
     setIsLoading(false);
@@ -22,7 +23,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="main overflow-hidden m-0 bg-white" data-canvas="hero">
+    <main className={`main m-0 bg-white ${preloaderMounted ? "overflow-visible" : "overflow-hidden"}`} data-canvas="hero">
       {/* SEO Content - Hidden but accessible to search engines */}
       <div className="sr-only">
         <h1>
@@ -45,7 +46,7 @@ export default function Home() {
           projects, and creative digital solutions.
         </p>
       </div>
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" onExitComplete={() => setPreloaderMounted(false)}>
         {isLoading && <Preloader onClose={closePreloader} />}
       </AnimatePresence>
       <Sidebar />
